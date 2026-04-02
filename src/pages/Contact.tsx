@@ -62,7 +62,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-display font-semibold text-foreground text-sm">Location</p>
-                    <p className="text-muted-foreground text-sm">Mumbai, India · Remote Worldwide</p>
+                    <p className="text-muted-foreground text-sm">Bengaluru, India · Remote Worldwide</p>
                   </div>
                 </div>
               </div>
