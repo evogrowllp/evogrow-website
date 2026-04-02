@@ -8,7 +8,7 @@ import {
   Share2,
   ArrowRight,
 } from "lucide-react";
-import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const services = [
   {
@@ -45,7 +45,6 @@ const services = [
 
 const Services = () => (
   <div className="pt-20">
-    {/* Hero */}
     <section className="section-padding">
       <div className="max-w-5xl mx-auto text-center">
         <motion.p
@@ -75,7 +74,6 @@ const Services = () => (
       </div>
     </section>
 
-    {/* Services Grid */}
     <section className="section-padding pt-0">
       <div className="max-w-7xl mx-auto grid gap-8">
         {services.map((s, i) => (
@@ -113,7 +111,6 @@ const Services = () => (
       </div>
     </section>
 
-    {/* CTA */}
     <section className="section-padding bg-card/30 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -128,9 +125,9 @@ const Services = () => (
           Have a project in mind? We'd love to hear about it.
         </p>
         <Link to="/contact">
-          <LiquidGlassButton size="lg" variant="solid">
-            Get in Touch <ArrowRight className="ml-2 inline" size={20} />
-          </LiquidGlassButton>
+          <LiquidButton size="xxl" variant="default">
+            Get in Touch <ArrowRight className="ml-1 size-5" />
+          </LiquidButton>
         </Link>
       </motion.div>
     </section>

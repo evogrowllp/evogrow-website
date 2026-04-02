@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Send, Instagram, Twitter, Linkedin } from "lucide-react";
-import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -40,7 +40,6 @@ const Contact = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-12 max-w-5xl mx-auto">
-            {/* Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -84,7 +83,6 @@ const Contact = () => {
               </div>
             </motion.div>
 
-            {/* Form */}
             <motion.form
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -131,9 +129,9 @@ const Contact = () => {
                   placeholder="Tell us about your project..."
                 />
               </div>
-              <LiquidGlassButton type="submit" size="lg" variant="solid" className="w-full">
-                Send Message <Send className="ml-2 inline" size={18} />
-              </LiquidGlassButton>
+              <LiquidButton type="submit" size="xl" variant="default" className="w-full">
+                Send Message <Send className="ml-1 size-4" />
+              </LiquidButton>
             </motion.form>
           </div>
         </div>

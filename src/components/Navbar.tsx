@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { LiquidGlassButton } from "./ui/LiquidGlassButton";
+import { LiquidButton } from "./ui/liquid-glass-button";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -40,9 +40,9 @@ const Navbar = () => {
             </Link>
           ))}
           <Link to="/contact">
-            <LiquidGlassButton size="sm" variant="solid">
+            <LiquidButton size="sm" variant="default">
               Start a Project
-            </LiquidGlassButton>
+            </LiquidButton>
           </Link>
         </div>
 
@@ -80,9 +80,9 @@ const Navbar = () => {
                 </Link>
               ))}
               <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                <LiquidGlassButton size="sm" variant="solid" className="w-full">
+                <LiquidButton size="sm" variant="default" className="w-full">
                   Start a Project
-                </LiquidGlassButton>
+                </LiquidButton>
               </Link>
             </div>
           </motion.div>
