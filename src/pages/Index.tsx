@@ -54,7 +54,7 @@ const Index = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-glow" />
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse-glow" />
             <span className="text-xs text-muted-foreground font-medium">
               Available for Q2 2026 projects
             </span>
