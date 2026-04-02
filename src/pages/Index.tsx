@@ -9,8 +9,8 @@ import {
   Star,
   ChevronRight,
 } from "lucide-react";
-import ShaderBackground from "@/components/ui/ShaderBackground";
-import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
+import { WebGLShader } from "@/components/ui/web-gl-shader";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -45,7 +45,7 @@ const Index = () => {
     <div className="relative">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <ShaderBackground />
+        <WebGLShader />
         <div className="relative z-10 max-w-5xl mx-auto text-center px-6">
           {/* Availability */}
           <motion.div
@@ -54,9 +54,12 @@ const Index = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8"
           >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse-glow" />
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
+            </span>
             <span className="text-xs text-muted-foreground font-medium">
-              Available for Q2 2026 projects
+              Available for New Projects
             </span>
           </motion.div>
 
@@ -79,8 +82,8 @@ const Index = () => {
             variants={fadeUp}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            We are The Vantage Creative — a premium design studio crafting
-            digital experiences that leave lasting impressions.
+            Unleashing creativity through bold visuals, seamless interfaces,
+            and limitless possibilities.
           </motion.p>
 
           <motion.div
@@ -91,15 +94,15 @@ const Index = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link to="/contact">
-              <LiquidGlassButton size="lg" variant="solid">
-                Let's Build Something
-                <ArrowRight className="ml-2 inline" size={20} />
-              </LiquidGlassButton>
+              <LiquidButton size="xxl" variant="default">
+                Let's Go
+                <ArrowRight className="ml-1 size-5" />
+              </LiquidButton>
             </Link>
             <Link to="/portfolio">
-              <LiquidGlassButton size="lg" variant="ghost">
+              <LiquidButton size="xxl" variant="outline">
                 View Our Work
-              </LiquidGlassButton>
+              </LiquidButton>
             </Link>
           </motion.div>
         </div>
@@ -334,10 +337,10 @@ const Index = () => {
               starts with a conversation.
             </p>
             <Link to="/contact">
-              <LiquidGlassButton size="lg" variant="solid">
+              <LiquidButton size="xxl" variant="default">
                 Start Your Project
-                <ArrowRight className="ml-2 inline" size={20} />
-              </LiquidGlassButton>
+                <ArrowRight className="ml-1 size-5" />
+              </LiquidButton>
             </Link>
           </motion.div>
         </div>

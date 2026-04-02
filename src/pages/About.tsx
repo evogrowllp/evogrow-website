@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Target, Eye, Zap } from "lucide-react";
-import { LiquidGlassButton } from "@/components/ui/LiquidGlassButton";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const values = [
   { icon: Target, title: "Precision", desc: "Every pixel, every word, every interaction is deliberate." },
@@ -11,7 +11,6 @@ const values = [
 
 const About = () => (
   <div className="pt-20">
-    {/* Hero */}
     <section className="section-padding">
       <div className="max-w-5xl mx-auto">
         <motion.p
@@ -45,7 +44,6 @@ const About = () => (
       </div>
     </section>
 
-    {/* Story */}
     <section className="section-padding bg-card/30">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
         <motion.div
@@ -102,7 +100,6 @@ const About = () => (
       </div>
     </section>
 
-    {/* Values */}
     <section className="section-padding">
       <div className="max-w-7xl mx-auto">
         <motion.div
@@ -144,7 +141,6 @@ const About = () => (
       </div>
     </section>
 
-    {/* CTA */}
     <section className="section-padding bg-card/30 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -156,9 +152,9 @@ const About = () => (
           Want to work <span className="gradient-text">together</span>?
         </h2>
         <Link to="/contact">
-          <LiquidGlassButton size="lg" variant="solid">
-            Let's Talk <ArrowRight className="ml-2 inline" size={20} />
-          </LiquidGlassButton>
+          <LiquidButton size="xxl" variant="default">
+            Let's Talk <ArrowRight className="ml-1 size-5" />
+          </LiquidButton>
         </Link>
       </motion.div>
     </section>
