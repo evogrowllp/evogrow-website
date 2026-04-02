@@ -11,7 +11,8 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import MahaAkshay from "./pages/MahaAkshay";
-import { WebGLShader } from "@/components/ui/web-gl-shader";
+import ShaderDemo from "./pages/ShaderDemo";
+import { ShaderAnimation } from "@/components/ui/shader-lines";
 
 const queryClient = new QueryClient();
 
@@ -20,10 +21,10 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col relative">
-          <WebGLShader />
+        <div className="min-h-screen flex flex-col relative bg-[#000000]">
+          <ShaderAnimation />
           <Navbar />
-          <main className="flex-1">
+          <main className="flex-1 relative z-10">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/services" element={<Services />} />
@@ -31,6 +32,7 @@ const App = () => (
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/team/maha-akshay" element={<MahaAkshay />} />
+              <Route path="/shader-demo" element={<ShaderDemo />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

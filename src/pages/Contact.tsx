@@ -80,20 +80,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="glass rounded-2xl p-8">
-                <p className="font-display font-semibold text-foreground text-sm mb-4">Follow us</p>
-                <div className="flex gap-3">
-                  {[Instagram, Twitter, Linkedin].map((Icon, i) => (
-                    <a
-                      key={i}
-                      href="#"
-                      className="w-10 h-10 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-primary hover:neon-glow transition-all duration-300"
-                    >
-                      <Icon size={18} />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </motion.div>
 
             <motion.form
