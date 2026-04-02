@@ -88,7 +88,7 @@ export function ShaderAnimation() {
         vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
         
         vec2 fMosaicScal = vec2(4.0, 2.0);
-        vec2 vScreenSize = vec2(256.256, 256.256);
+        vec2 vScreenSize = vec2(256.0, 256.0);
         uv.x = floor(uv.x * vScreenSize.x / fMosaicScal.x) / (vScreenSize.x / fMosaicScal.x);
         uv.y = floor(uv.y * vScreenSize.y / fMosaicScal.y) / (vScreenSize.y / fMosaicScal.y);       
           
@@ -155,8 +155,8 @@ export function ShaderAnimation() {
   return (
     <div
       ref={containerRef}
-      className="w-full h-full absolute inset-0" 
-      style={{ zIndex: -1 }}
+      className="w-full h-full fixed inset-0 pointer-events-none" 
+      style={{ zIndex: 0 }}
     />
   )
 }
