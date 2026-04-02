@@ -15,18 +15,17 @@ const Contact = () => {
       return;
     }
 
-    // Format the WhatsApp message
-    const phoneNumber = "7892030191";
-    const text = `New Project Inquiry from The Vantage Creative Website:\n\n*Name:* ${form.name}\n*Email:* ${form.email}\n*Message:* ${form.message}`;
-    const encodedText = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+    // Format the Email
+    const subject = `New Project Inquiry from ${form.name}`;
+    const body = `New Project Inquiry from The Vantage Creative Website:\n\nName: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
+    const mailtoUrl = `mailto:maha30r@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     // Show toast and redirect
-    toast({ title: "Redirecting to WhatsApp...", description: "Connecting you with our team." });
+    toast({ title: "Opening Email Client...", description: "Connecting you with maha30r@gmail.com." });
     
     // Small delay to let the toast be seen
     setTimeout(() => {
-      window.open(whatsappUrl, "_blank");
+      window.location.href = mailtoUrl;
       setForm({ name: "", email: "", message: "" });
     }, 1000);
   };
@@ -66,7 +65,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-display font-semibold text-foreground text-sm">Email</p>
-                    <p className="text-muted-foreground text-sm">hello@thevantagecreative.com</p>
+                    <p className="text-muted-foreground text-sm">maha30r@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">

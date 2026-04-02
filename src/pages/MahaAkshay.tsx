@@ -11,13 +11,13 @@ const MahaAkshay = () => {
             animate={{ opacity: 1, x: 0 }}
             className="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden glass p-2"
           >
-            <img 
-              src="/team-member-1.jpg" 
-              alt="Maha Akshay" 
+            <img
+              src="/team-member-1.jpg"
+              alt="Maha Akshay"
               className="w-full h-full object-cover rounded-xl object-[75%_center]"
             />
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -30,11 +30,11 @@ const MahaAkshay = () => {
               </h1>
               <p className="text-xl text-primary font-medium tracking-wide uppercase">Creative Director</p>
             </div>
-            
+
             <p className="text-muted-foreground text-lg leading-relaxed">
               Passionate about building immersive digital experiences and compelling brand identities. Driving innovation and creativity at The Vantage Creative.
             </p>
-            
+
             <div className="space-y-4 pt-4">
               <h3 className="font-display text-2xl font-bold">Connect</h3>
               <div className="flex flex-col gap-4">
