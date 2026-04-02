@@ -68,9 +68,9 @@ const Index = () => {
             variants={fadeUp}
             className="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-6"
           >
-            Design is
+            The only perspective
             <br />
-            <span className="gradient-text">Everything.</span>
+            <span className="gradient-text">that matters.</span>
           </motion.h1>
 
           <motion.p

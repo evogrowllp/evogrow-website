@@ -21,7 +21,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col relative bg-[#000000]">
+        <div className="min-h-screen flex flex-col relative overflow-x-hidden">
           <ShaderAnimation />
           <Navbar />
           <main className="flex-1 relative z-10">
