@@ -9,6 +9,12 @@ const values = [
   { icon: Zap, title: "Impact", desc: "Design that doesn't just look good — it performs." },
 ];
 
+const team = [
+  { name: "Alex Rivers", role: "Creative Director", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" },
+  { name: "Jordan Lee", role: "Lead UI Designer", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" },
+  { name: "Sam Chen", role: "Brand Strategist", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" },
+];
+
 const About = () => (
   <div className="pt-20">
     <section className="section-padding">
@@ -41,6 +47,52 @@ const About = () => (
           collective of designers, strategists, and storytellers who obsess over
           craft and relentlessly pursue excellence.
         </motion.p>
+      </div>
+    </section>
+
+    <section className="section-padding overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-12"
+        >
+          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
+            The Experts
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold">
+            Our <span className="gradient-text">team</span>.
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          {team.map((member, i) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15 }}
+              className="group"
+            >
+              <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
+                <img
+                  src={member.img}
+                  alt={member.name}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <h3 className="font-display font-semibold text-xl text-foreground mb-1">
+                {member.name}
+              </h3>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium">
+                {member.role}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
 

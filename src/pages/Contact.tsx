@@ -14,8 +14,21 @@ const Contact = () => {
       toast({ title: "Please fill all fields", variant: "destructive" });
       return;
     }
-    toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
-    setForm({ name: "", email: "", message: "" });
+
+    // Format the WhatsApp message
+    const phoneNumber = "7892030191";
+    const text = `New Project Inquiry from Vantage Genesis Website:\n\n*Name:* ${form.name}\n*Email:* ${form.email}\n*Message:* ${form.message}`;
+    const encodedText = encodeURIComponent(text);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+
+    // Show toast and redirect
+    toast({ title: "Redirecting to WhatsApp...", description: "Connecting you with our team." });
+    
+    // Small delay to let the toast be seen
+    setTimeout(() => {
+      window.open(whatsappUrl, "_blank");
+      setForm({ name: "", email: "", message: "" });
+    }, 1000);
   };
 
   return (
