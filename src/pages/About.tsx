@@ -10,8 +10,8 @@ const values = [
 ];
 
 const team = [
-  { name: "Maha Akshay", role: "Creative Director", img: "/team-member-1.jpg" },
-  { name: "", role: "", img: "" },
+  { name: "Maha Akshay", role: "Creative Director", img: "/team-member-1.jpg", link: "/team/maha-akshay" },
+  { name: "", role: "", img: "", link: "" },
 ];
 
 const About = () => (
@@ -73,30 +73,43 @@ const About = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 }}
-              className="group"
             >
-              <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
-                {member.img ? (
-                  <>
-                    <img
-                      src={member.img}
-                      alt={member.name}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </>
-                ) : (
-                  <div className="w-full h-full bg-muted/10 border-2 border-dashed border-muted-foreground/20 rounded-2xl flex items-center justify-center">
-                    <span className="text-muted-foreground/50 text-sm">More coming soon</span>
+              {member.link ? (
+                <Link to={member.link} className="group block cursor-pointer">
+                  <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
+                    {member.img && (
+                      <>
+                        <img
+                          src={member.img}
+                          alt={member.name}
+                          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 object-[75%_center]"
+                        />
+                        <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      </>
+                    )}
                   </div>
-                )}
-              </div>
-              <h3 className="font-display font-semibold text-xl text-foreground mb-1 min-h-[28px]">
-                {member.name}
-              </h3>
-              <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium min-h-[20px]">
-                {member.role}
-              </p>
+                  <h3 className="font-display font-semibold text-xl text-foreground mb-1 min-h-[28px] group-hover:text-primary transition-colors">
+                    {member.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium min-h-[20px]">
+                    {member.role}
+                  </p>
+                </Link>
+              ) : (
+                <div className="group">
+                  <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
+                    <div className="w-full h-full bg-muted/10 border-2 border-dashed border-muted-foreground/20 rounded-2xl flex items-center justify-center">
+                      <span className="text-muted-foreground/50 text-sm">More coming soon</span>
+                    </div>
+                  </div>
+                  <h3 className="font-display font-semibold text-xl text-foreground mb-1 min-h-[28px]">
+                    {member.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium min-h-[20px]">
+                    {member.role}
+                  </p>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>

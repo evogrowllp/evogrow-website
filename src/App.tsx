@@ -10,6 +10,7 @@ import Portfolio from "./pages/Portfolio";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import MahaAkshay from "./pages/MahaAkshay";
 import { WebGLShader } from "@/components/ui/web-gl-shader";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/team/maha-akshay" element={<MahaAkshay />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
