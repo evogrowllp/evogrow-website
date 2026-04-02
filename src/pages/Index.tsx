@@ -9,7 +9,6 @@ import {
   Star,
   ChevronRight,
 } from "lucide-react";
-import { WebGLShader } from "@/components/ui/web-gl-shader";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const fadeUp = {
@@ -45,7 +44,6 @@ const Index = () => {
     <div className="relative">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <WebGLShader />
         <div className="relative z-10 max-w-5xl mx-auto text-center px-6">
           {/* Availability */}
           <motion.div
