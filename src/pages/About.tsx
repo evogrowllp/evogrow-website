@@ -10,8 +10,8 @@ const values = [
 ];
 
 const team = [
-  { name: "Alex Rivers", role: "Creative Director", img: "/team-member-1.jpg" },
-  { name: "Jordan Lee", role: "Lead UI Designer", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" },
+  { name: "Maha Akshay", role: "Creative Director", img: "/team-member-1.jpg" },
+  { name: "", role: "", img: "" },
 ];
 
 const About = () => (
@@ -68,7 +68,7 @@ const About = () => (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {team.map((member, i) => (
             <motion.div
-              key={member.name}
+              key={member.name || `member-${i}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -76,17 +76,25 @@ const About = () => (
               className="group"
             >
               <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
-                <img
-                  src={member.img}
-                  alt={member.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                {member.img ? (
+                  <>
+                    <img
+                      src={member.img}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </>
+                ) : (
+                  <div className="w-full h-full bg-muted/10 border-2 border-dashed border-muted-foreground/20 rounded-2xl flex items-center justify-center">
+                    <span className="text-muted-foreground/50 text-sm">More coming soon</span>
+                  </div>
+                )}
               </div>
-              <h3 className="font-display font-semibold text-xl text-foreground mb-1">
+              <h3 className="font-display font-semibold text-xl text-foreground mb-1 min-h-[28px]">
                 {member.name}
               </h3>
-              <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium">
+              <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium min-h-[20px]">
                 {member.role}
               </p>
             </motion.div>
