@@ -32,7 +32,7 @@ const MahaAkshay = () => {
             </div>
             
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Passionate about building immersive digital experiences and compelling brand identities. Driving innovation and creativity at Vantage Genesis.
+              Passionate about building immersive digital experiences and compelling brand identities. Driving innovation and creativity at The Vantage Creative.
             </p>
             
             <div className="space-y-4 pt-4">

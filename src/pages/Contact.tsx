@@ -17,7 +17,7 @@ const Contact = () => {
 
     // Format the WhatsApp message
     const phoneNumber = "7892030191";
-    const text = `New Project Inquiry from Vantage Genesis Website:\n\n*Name:* ${form.name}\n*Email:* ${form.email}\n*Message:* ${form.message}`;
+    const text = `New Project Inquiry from The Vantage Creative Website:\n\n*Name:* ${form.name}\n*Email:* ${form.email}\n*Message:* ${form.message}`;
     const encodedText = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
 
