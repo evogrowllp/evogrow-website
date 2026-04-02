@@ -31,7 +31,7 @@ const Footer = () => (
             Pages
           </h4>
           <div className="flex flex-col gap-3">
-            {["Services", "Portfolio", "About", "Contact"].map((page) => (
+            {["Services", "About", "Contact"].map((page) => (
               <Link
                 key={page}
                 to={`/${page.toLowerCase()}`}

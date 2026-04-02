@@ -97,11 +97,6 @@ const Index = () => {
                 <ArrowRight className="ml-1 size-5" />
               </LiquidButton>
             </Link>
-            <Link to="/portfolio">
-              <LiquidButton size="xxl" variant="outline">
-                View Our Work
-              </LiquidButton>
-            </Link>
           </motion.div>
         </div>
 
@@ -159,7 +154,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Featured Projects */}
+      {/* Featured Projects - Hidden for now
       <section className="section-padding bg-card/30">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -218,6 +213,7 @@ const Index = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* Why Choose Us */}
       <section className="section-padding">
