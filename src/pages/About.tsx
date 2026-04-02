@@ -10,7 +10,7 @@ const values = [
 ];
 
 const team = [
-  { name: "Alex Rivers", role: "Creative Director", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" },
+  { name: "Alex Rivers", role: "Creative Director", img: "/team-member-1.jpg" },
   { name: "Jordan Lee", role: "Lead UI Designer", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" },
 ];
 
