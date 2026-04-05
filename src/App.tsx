@@ -11,6 +11,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import MahaAkshay from "./pages/MahaAkshay";
+import Daiwik from "./pages/Daiwik";
 import ShaderDemo from "./pages/ShaderDemo";
 import { ShaderAnimation } from "@/components/ui/shader-lines";
 
@@ -32,6 +33,7 @@ const App = () => (
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/team/maha-akshay" element={<MahaAkshay />} />
+              <Route path="/team/daiwik" element={<Daiwik />} />
               <Route path="/shader-demo" element={<ShaderDemo />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -11,7 +11,7 @@ const values = [
 
 const team = [
   { name: "Maha Akshay", role: "Creative Director", img: "/team-member-1.jpg", link: "/team/maha-akshay" },
-  { name: "", role: "", img: "", link: "" },
+  { name: "Daiwik", role: "Creative Marketing Head", img: "/daiwik.jpg", link: "/team/daiwik" },
 ];
 
 const About = () => (
