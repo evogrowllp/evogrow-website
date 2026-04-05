@@ -28,7 +28,7 @@ const MahaAkshay = () => {
               <h1 className="font-display text-5xl md:text-6xl font-bold mb-2">
                 Maha <span className="gradient-text">Akshay</span>
               </h1>
-              <p className="text-xl text-primary font-medium tracking-wide uppercase">Creative Director</p>
+              <p className="text-xl text-primary font-medium tracking-wide uppercase">Creative Designer</p>
             </div>
 
             <p className="text-muted-foreground text-lg leading-relaxed">
