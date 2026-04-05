@@ -268,7 +268,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Testimonials 
       <section className="section-padding bg-card/30">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -314,6 +314,7 @@ const Index = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* CTA */}
       <section className="section-padding">
