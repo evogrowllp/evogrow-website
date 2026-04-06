@@ -251,7 +251,7 @@ const Index = () => {
                 transition={{ delay: i * 0.15 }}
                 className="relative p-8"
               >
-                <span className="font-display text-6xl font-bold text-primary/10 absolute top-0 left-4">
+                <span className="font-display text-6xl font-bold text-primary/25 absolute top-0 left-4">
                   {item.num}
                 </span>
                 <div className="pt-12">
