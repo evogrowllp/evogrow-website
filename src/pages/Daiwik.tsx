@@ -47,7 +47,7 @@ const Daiwik = () => {
                   </div>
                   <span className="font-medium text-lg">LinkedIn</span>
                 </a>
-                <a href="#" className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow transition-all group">
+                <a href="https://www.instagram.com/daiwik_photo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow transition-all group">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                     <Instagram className="text-primary" size={20} />
                   </div>
