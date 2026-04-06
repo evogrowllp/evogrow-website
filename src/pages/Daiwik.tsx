@@ -41,7 +41,7 @@ const Daiwik = () => {
             <div className="space-y-4 pt-4">
               <h3 className="font-display text-2xl font-bold">Connect</h3>
               <div className="flex flex-col gap-4">
-                <a href="https://www.instagram.com/daiwik_photo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow transition-all group">
+                <a href="https://www.linkedin.com/in/daiwik-mistry-7045a6275?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow transition-all group">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                     <Linkedin className="text-primary" size={20} />
                   </div>
