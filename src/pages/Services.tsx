@@ -58,7 +58,7 @@ const Services = () => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="font-display text-5xl md:text-7xl font-bold mb-6"
+          className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-6 break-words"
         >
           What we <span className="gradient-text">do best</span>.
         </motion.h1>
@@ -78,20 +78,21 @@ const Services = () => (
       <div className="max-w-7xl mx-auto grid gap-8">
         {services.map((s, i) => (
           <motion.div
+            id={s.title.toLowerCase().replace(/[\s/]+/g, "-")}
             key={s.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="glass rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 group hover:neon-glow transition-all duration-500"
+            className="glass rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 group hover:neon-glow transition-all duration-500 scroll-mt-24"
           >
             <div>
               <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
                 <s.icon className="text-primary" size={28} />
               </div>
-              <h3 className="font-display font-bold text-2xl text-foreground mb-3">
+              <h2 className="font-display font-bold text-2xl text-foreground mb-3">
                 {s.title}
-              </h3>
+              </h2>
               <p className="text-muted-foreground leading-relaxed text-sm">
                 {s.desc}
               </p>
@@ -124,11 +125,11 @@ const Services = () => (
         <p className="text-muted-foreground mb-8">
           Have a project in mind? We'd love to hear about it.
         </p>
-        <Link to="/contact">
-          <LiquidButton size="xxl" variant="default">
+        <LiquidButton asChild size="xxl" variant="default">
+          <Link to="/contact">
             Get in Touch <ArrowRight className="ml-1 size-5" />
-          </LiquidButton>
-        </Link>
+          </Link>
+        </LiquidButton>
       </motion.div>
     </section>
   </div>

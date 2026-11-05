@@ -1,4 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const projects = [
   { title: "Nexus Brand Identity", category: "Branding", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=500&fit=crop" },
@@ -12,8 +15,8 @@ const projects = [
 ];
 
 const Portfolio = () => (
-  <div className="pt-20">
-    <section className="section-padding">
+  <div className="pt-24 pb-20">
+    <section className="section-padding pt-0">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -23,7 +26,7 @@ const Portfolio = () => (
           <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-4">
             Portfolio
           </p>
-          <h1 className="font-display text-5xl md:text-7xl font-bold mb-6">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-6 break-words">
             Our <span className="gradient-text">work</span>.
           </h1>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
@@ -40,31 +43,52 @@ const Portfolio = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (i % 4) * 0.1 }}
-              className="group cursor-pointer"
+              className="group"
             >
-              <div className="relative overflow-hidden rounded-2xl">
+              <div className="relative overflow-hidden rounded-2xl border border-glass-border">
                 <img
                   src={p.img}
                   alt={p.title}
-                  className="w-full h-72 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
+                  width={600}
+                  height={500}
+                  className="w-full h-72 md:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                  <p className="text-xs text-primary uppercase tracking-widest mb-1">
+                <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex flex-col justify-end p-8">
+                  <p className="text-xs text-primary uppercase tracking-widest mb-1 font-semibold">
                     {p.category}
                   </p>
-                  <h3 className="font-display font-bold text-xl text-foreground">
+                  <h2 className="font-display font-bold text-2xl text-foreground">
                     {p.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    View case study →
-                  </p>
+                  </h2>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
+    </section>
+
+    <section className="section-padding bg-card/30 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="max-w-2xl mx-auto"
+      >
+        <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+          Have a vision for your <span className="gradient-text">brand</span>?
+        </h2>
+        <p className="text-muted-foreground mb-8">
+          Let's create an unforgettable experience together.
+        </p>
+        <LiquidButton asChild size="xxl" variant="default">
+          <Link to="/contact">
+            Start Your Project <ArrowRight className="ml-1 size-5" />
+          </Link>
+        </LiquidButton>
+      </motion.div>
     </section>
   </div>
 );

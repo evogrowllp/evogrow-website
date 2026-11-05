@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @layer base {
   :root {
     --background: 225 25% 4%;
@@ -22,7 +20,7 @@
     --secondary-foreground: 0 0% 85%;
 
     --muted: 225 15% 12%;
-    --muted-foreground: 220 10% 50%;
+    --muted-foreground: 220 15% 65%;
 
     --accent: 270 80% 60%;
     --accent-foreground: 0 0% 100%;

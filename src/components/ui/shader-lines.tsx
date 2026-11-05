@@ -1,57 +1,83 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 
-export function ShaderAnimation() {
+interface ShaderAnimationProps {
+  embedded?: boolean;
+  className?: string;
+}
+
+interface ShaderUniforms {
+  time: THREE.IUniform<number>;
+  resolution: THREE.IUniform<THREE.Vector2>;
+}
+
+export function ShaderAnimation({ embedded = false, className = "" }: ShaderAnimationProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [webGLError, setWebGLError] = useState(false)
+
   const sceneRef = useRef<{
-    camera: THREE.Camera | null
-    scene: THREE.Scene | null
-    renderer: THREE.WebGLRenderer | null
-    uniforms: any
-    animationId: number | null
+    camera: THREE.Camera | null;
+    scene: THREE.Scene | null;
+    renderer: THREE.WebGLRenderer | null;
+    geometry: THREE.BufferGeometry | null;
+    material: THREE.ShaderMaterial | null;
+    mesh: THREE.Mesh | null;
+    uniforms: ShaderUniforms | null;
+    animationId: number | null;
+    clock: THREE.Clock | null;
+    cleanupListeners: (() => void) | null;
   }>({
     camera: null,
     scene: null,
     renderer: null,
+    geometry: null,
+    material: null,
+    mesh: null,
     uniforms: null,
     animationId: null,
+    clock: null,
+    cleanupListeners: null,
   })
 
   useEffect(() => {
-    let resizeHandler: () => void;
-    
-    if (containerRef.current) {
-      resizeHandler = initThreeJS()
-    }
-
-    return () => {
-      // Cleanup
-      if (resizeHandler) {
-        window.removeEventListener("resize", resizeHandler)
-      }
-      if (sceneRef.current.animationId) {
-        cancelAnimationFrame(sceneRef.current.animationId)
-      }
-      if (sceneRef.current.renderer) {
-        sceneRef.current.renderer.dispose()
-      }
-    }
-  }, [])
-
-  const initThreeJS = () => {
-    if (!containerRef.current) return () => {}
-
     const container = containerRef.current
+    if (!container) return
+
+    // 1. Verify WebGL availability
+    const testCanvas = document.createElement("canvas")
+    const gl = testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl")
+    if (!gl) {
+      setWebGLError(true)
+      return
+    }
+
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false,
+        powerPreference: "low-power",
+      })
+    } catch {
+      setWebGLError(true)
+      return
+    }
+
+    // 2. Cap DPR to maximum 2.0 to prevent thermal throttling on high-DPI/Retina screens
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    renderer.setPixelRatio(dpr)
+    renderer.setClearColor(0x000000, 1)
     container.innerHTML = ""
+    container.appendChild(renderer.domElement)
 
     const camera = new THREE.Camera()
     camera.position.z = 1
     const scene = new THREE.Scene()
     const geometry = new THREE.PlaneGeometry(2, 2)
 
-    const uniforms = {
+    const uniforms: ShaderUniforms = {
       time: { value: 1.0 },
       resolution: { value: new THREE.Vector2() },
     }
@@ -61,6 +87,8 @@ export function ShaderAnimation() {
         gl_Position = vec4( position, 1.0 );
       }
     `
+
+    // Guard against division by zero using max(..., 0.0008)
     const fragmentShader = `
       #define TWO_PI 6.2831853072
       #define PI 3.14159265359
@@ -80,7 +108,8 @@ export function ShaderAnimation() {
         vec3 color = vec3(0.0);
         for(int j = 0; j < 3; j++){
           for(int i=0; i < 5; i++){
-            color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*1.0 - length(uv));        
+            float denom = abs(fract(t - 0.01*float(j)+float(i)*0.01)*1.0 - length(uv));
+            color[j] += lineWidth*float(i*i) / max(denom, 0.0008);        
           }
         }
         gl_FragColor = vec4(color[2],color[1],color[0],1.0);
@@ -91,22 +120,26 @@ export function ShaderAnimation() {
       uniforms,
       vertexShader,
       fragmentShader,
+      depthWrite: false,
+      depthTest: false,
     })
 
     const mesh = new THREE.Mesh(geometry, material)
     scene.add(mesh)
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-    renderer.setPixelRatio(window.devicePixelRatio)
-    renderer.setClearColor(0x000000, 1)
-    container.appendChild(renderer.domElement)
+    const clock = new THREE.Clock()
 
     sceneRef.current = {
       camera,
       scene,
       renderer,
+      geometry,
+      material,
+      mesh,
       uniforms,
       animationId: null,
+      clock,
+      cleanupListeners: null,
     }
 
     const onWindowResize = () => {
@@ -120,20 +153,76 @@ export function ShaderAnimation() {
     onWindowResize()
     window.addEventListener("resize", onWindowResize, false)
 
+    const handleContextLost = (e: Event) => {
+      e.preventDefault()
+      if (sceneRef.current.animationId) {
+        cancelAnimationFrame(sceneRef.current.animationId)
+      }
+    }
+    const canvas = renderer.domElement
+    canvas.addEventListener("webglcontextlost", handleContextLost, false)
+
+    sceneRef.current.cleanupListeners = () => {
+      window.removeEventListener("resize", onWindowResize)
+      canvas.removeEventListener("webglcontextlost", handleContextLost)
+    }
+
+    // Delta-time based animation loop: consistent speed on 60Hz, 120Hz, or 144Hz displays
     const animate = () => {
       sceneRef.current.animationId = requestAnimationFrame(animate)
-      uniforms.time.value += 0.05
+      const delta = clock.getDelta()
+      uniforms.time.value += delta * 1.5
       renderer.render(scene, camera)
     }
 
     animate()
-    return onWindowResize
+
+    return () => {
+      if (sceneRef.current.animationId) {
+        cancelAnimationFrame(sceneRef.current.animationId)
+      }
+      if (sceneRef.current.cleanupListeners) {
+        sceneRef.current.cleanupListeners()
+      }
+      if (mesh) {
+        scene.remove(mesh)
+      }
+      geometry.dispose()
+      material.dispose()
+      if (canvas && canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas)
+      }
+      renderer.dispose()
+      renderer.forceContextLoss()
+
+      sceneRef.current = {
+        camera: null,
+        scene: null,
+        renderer: null,
+        geometry: null,
+        material: null,
+        mesh: null,
+        uniforms: null,
+        animationId: null,
+        clock: null,
+        cleanupListeners: null,
+      }
+    }
+  }, [])
+
+  if (webGLError) {
+    return (
+      <div
+        className={`${embedded ? "absolute inset-0" : "fixed inset-0"} bg-gradient-to-b from-background via-card/20 to-background ${className}`}
+        style={{ zIndex: -1 }}
+      />
+    )
   }
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-full h-full pointer-events-none" 
+      className={`${embedded ? "absolute inset-0" : "fixed inset-0"} w-full h-full pointer-events-none ${className}`}
       style={{ zIndex: -1 }}
     />
   )

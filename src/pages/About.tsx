@@ -29,7 +29,7 @@ const About = () => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="font-display text-5xl md:text-7xl font-bold mb-8"
+          className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-8 break-words"
         >
           We don't follow <span className="gradient-text">trends</span>.
           <br />
@@ -81,7 +81,11 @@ const About = () => (
                       <>
                         <img
                           src={member.img}
-                          alt={member.name}
+                          alt={`Portrait of ${member.name}`}
+                          width={600}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 object-[75%_center]"
                         />
                         <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -123,7 +127,7 @@ const About = () => (
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          <div className="glass rounded-2xl p-10">
+          <div className="glass rounded-2xl p-6 sm:p-10">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
               Our <span className="gradient-text">story</span>
             </h2>
@@ -223,11 +227,11 @@ const About = () => (
         <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
           Want to work <span className="gradient-text">together</span>?
         </h2>
-        <Link to="/contact">
-          <LiquidButton size="xxl" variant="default">
+        <LiquidButton asChild size="xxl" variant="default">
+          <Link to="/contact">
             Let's Talk <ArrowRight className="ml-1 size-5" />
-          </LiquidButton>
-        </Link>
+          </Link>
+        </LiquidButton>
       </motion.div>
     </section>
   </div>

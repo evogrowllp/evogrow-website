@@ -43,7 +43,7 @@ const Index = () => {
   return (
     <div className="relative">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 md:pt-36 pb-20">
         <div className="relative z-10 max-w-5xl mx-auto text-center px-6">
           {/* Availability */}
           <motion.div
@@ -66,7 +66,7 @@ const Index = () => {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-6"
+            className="font-display font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight mb-6 break-words"
           >
             The only perspective
             <br />
@@ -91,29 +91,31 @@ const Index = () => {
             variants={fadeUp}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link to="/contact">
-              <LiquidButton size="xxl" variant="default">
+            <LiquidButton asChild size="xxl" variant="default">
+              <Link to="/contact">
                 Let's Go
                 <ArrowRight className="ml-1 size-5" />
-              </LiquidButton>
-            </Link>
+              </Link>
+            </LiquidButton>
           </motion.div>
         </div>
 
         {/* Scroll indicator */}
-        <motion.div
+        <motion.a
+          href="#services"
+          aria-label="Scroll to services overview"
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-1"
         >
           <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2">
             <div className="w-1 h-2 rounded-full bg-primary" />
           </div>
-        </motion.div>
+        </motion.a>
       </section>
 
       {/* Services Overview */}
-      <section className="section-padding">
+      <section id="services" className="section-padding">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -137,17 +139,21 @@ const Index = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass rounded-2xl p-8 group hover:neon-glow transition-all duration-500"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
-                  <s.icon className="text-primary" size={24} />
-                </div>
-                <h3 className="font-display font-semibold text-lg text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
+                <Link
+                  to="/services"
+                  className="block h-full glass rounded-2xl p-8 group hover:neon-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-500"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
+                    <s.icon className="text-primary" size={24} />
+                  </div>
+                  <h3 className="font-display font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {s.desc}
+                  </p>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -331,12 +337,12 @@ const Index = () => {
               Let's create something extraordinary together. Your next big leap
               starts with a conversation.
             </p>
-            <Link to="/contact">
-              <LiquidButton size="xxl" variant="default">
+            <LiquidButton asChild size="xxl" variant="default">
+              <Link to="/contact">
                 Start Your Project
                 <ArrowRight className="ml-1 size-5" />
-              </LiquidButton>
-            </Link>
+              </Link>
+            </LiquidButton>
           </motion.div>
         </div>
       </section>
