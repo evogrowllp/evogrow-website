@@ -42,9 +42,16 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
-          <Link to="/" className="inline-block font-display font-bold text-xl mb-3">
-            <span className="text-foreground">The Vantage</span>{" "}
-            <span className="neon-text">Creative</span>
+          <Link to="/" className="inline-flex items-center gap-3 font-display font-bold text-xl mb-3 group">
+            <img
+              src="/logo.png"
+              alt="The Vantage Creative Logo"
+              className="w-8 h-8 rounded-lg object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+            />
+            <span>
+              <span className="text-foreground">The Vantage</span>{" "}
+              <span className="neon-text">Creative</span>
+            </span>
           </Link>
           <p className="text-muted-foreground text-sm max-w-sm leading-relaxed">
             The only perspective that matters. We craft digital experiences that

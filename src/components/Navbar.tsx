@@ -34,10 +34,17 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="font-display font-bold text-xl tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+          className="flex items-center gap-3 font-display font-bold text-xl tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded group"
         >
-          <span className="text-foreground">The Vantage</span>{" "}
-          <span className="neon-text">Creative</span>
+          <img
+            src="/logo.png"
+            alt="The Vantage Creative Logo"
+            className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+          />
+          <span>
+            <span className="text-foreground">The Vantage</span>{" "}
+            <span className="neon-text">Creative</span>
+          </span>
         </Link>
 
         {/* Desktop */}
