@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-
-const team = [
-  { name: "Maha Akshay", role: "Founder", img: "/team-member-1.jpg", link: "/team/maha-akshay" },
-  { name: "Daiwik", role: "Media Production Team", img: "/daiwik.jpg", link: "/team/daiwik" },
-];
+import TeamGrid from "@/components/TeamGrid";
 
 const pillars = [
   { num: "01", title: "Software", desc: "Mobile apps, websites, and custom ERP systems." },
@@ -67,35 +63,7 @@ const About = () => (
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
-          {team.map((member) => (
-            <Link
-              key={member.name}
-              to={member.link}
-              className="group relative overflow-hidden rounded-2xl border border-[#e2e8f0] aspect-[4/3] bg-[#f1f5f9]"
-            >
-              <img
-                src={member.img}
-                alt={`Portrait of ${member.name}`}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-[75%_25%] transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-                <div>
-                  <h3 className="font-bold text-[22px] leading-snug text-white">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-medium text-[#86efac] mt-0.5">
-                    {member.role}
-                  </p>
-                </div>
-                <ArrowUpRight size={18} className="text-white/80 group-hover:text-white" />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <TeamGrid />
       </div>
     </section>
   </div>

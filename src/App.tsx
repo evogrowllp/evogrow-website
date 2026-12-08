@@ -15,6 +15,7 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const MahaAkshay = lazy(() => import("./pages/MahaAkshay"));
 const Daiwik = lazy(() => import("./pages/Daiwik"));
+const TeamMember = lazy(() => import("./pages/TeamMember"));
 const ShaderDemo = lazy(() => import("./pages/ShaderDemo"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -44,6 +45,7 @@ const App = () => (
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/team/maha-akshay" element={<MahaAkshay />} />
                 <Route path="/team/daiwik" element={<Daiwik />} />
+                <Route path="/team/:slug" element={<TeamMember />} />
                 <Route path="/shader-demo" element={<ShaderDemo />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

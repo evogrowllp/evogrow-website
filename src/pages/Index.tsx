@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Star, Award } from "lucide-react";
 import { DottedGlobe } from "@/components/ui/dotted-globe";
+import TeamGrid from "@/components/TeamGrid";
 import {
   completedProjects,
   achievements,
@@ -50,21 +51,6 @@ const divisions = [
     img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=650&fit=crop",
     active: false,
     href: "/services#hardware-roadmap",
-  },
-];
-
-const leadership = [
-  {
-    name: "Maha Akshay",
-    role: "Founder",
-    img: "/team-member-1.jpg",
-    link: "/team/maha-akshay",
-  },
-  {
-    name: "Daiwik",
-    role: "Media Production Team",
-    img: "/daiwik.jpg",
-    link: "/team/daiwik",
   },
 ];
 
@@ -374,35 +360,7 @@ const Index = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
-            {leadership.map((person) => (
-              <Link
-                key={person.name}
-                to={person.link}
-                className="group relative overflow-hidden rounded-2xl border border-[#e2e8f0] aspect-[4/3] bg-[#f1f5f9]"
-              >
-                <img
-                  src={person.img}
-                  alt={person.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-[75%_25%] transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-                  <div>
-                    <h3 className="font-bold text-[22px] leading-snug text-white">
-                      {person.name}
-                    </h3>
-                    <p className="text-xs font-medium text-[#86efac] mt-0.5">
-                      {person.role}
-                    </p>
-                  </div>
-                  <ArrowUpRight size={18} className="text-white/80 group-hover:text-white" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <TeamGrid />
         </div>
       </section>
     </div>
