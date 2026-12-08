@@ -21,9 +21,9 @@ const Daiwik = () => {
               animate={{ opacity: 1, x: 0 }}
               className="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden glass p-2"
             >
-              <img
+                <img
                 src="/daiwik.jpg"
-                alt="Portrait of Daiwik"
+                alt="Portrait of Direk"
                 width={600}
                 height={600}
                 loading="eager"
@@ -44,13 +44,13 @@ const Daiwik = () => {
             >
               <div>
                 <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-2">
-                  Daiwik
+                  Direk
                 </h1>
-                <p className="text-xl text-primary font-medium tracking-wide uppercase">Creative Marketing Head</p>
+                <p className="text-xl text-primary font-medium tracking-wide uppercase">Head of Media Production</p>
               </div>
 
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Strategic thinker and visionary marketer leading the creative direction and growth at The Vantage Creative. Shaping brands that resonate and inspire.
+                Leading media production and content development at EvoGrow. Crafting high-impact visual storytelling, commercial productions, and digital content ecosystems that power brand growth.
               </p>
 
               <div className="space-y-4 pt-4">

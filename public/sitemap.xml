@@ -1,34 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://thevantagecreative.vercel.app/</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://evogrow.tech/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://thevantagecreative.vercel.app/services</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://evogrow.tech/services</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thevantagecreative.vercel.app/about</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://evogrow.tech/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thevantagecreative.vercel.app/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://evogrow.tech/contact</loc>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://thevantagecreative.vercel.app/team/maha-akshay</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://evogrow.tech/team/maha-akshay</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://thevantagecreative.vercel.app/team/daiwik</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://evogrow.tech/team/direk</loc>
     <priority>0.6</priority>
   </url>
 </urlset>
-

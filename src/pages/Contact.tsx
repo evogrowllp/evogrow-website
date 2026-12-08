@@ -40,8 +40,8 @@ const Contact = () => {
 
     setIsSubmitting(true);
 
-    const subject = `New Project Inquiry from ${form.name}`;
-    const body = `New Project Inquiry from The Vantage Creative Website:\n\nName: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
+    const subject = `New Project / Investor Inquiry from ${form.name}`;
+    const body = `New Inquiry from EvoGrow Website:\n\nName: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
     const mailtoUrl = `mailto:maha30r@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     toast({

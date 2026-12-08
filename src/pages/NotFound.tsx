@@ -13,8 +13,8 @@ const NotFound = () => {
   return (
     <div className="pt-24 pb-20 px-6 flex items-center justify-center min-h-[70vh]">
       <div className="max-w-xl mx-auto text-center glass rounded-3xl p-10 md:p-14 space-y-6">
-        <div className="w-16 h-16 rounded-2xl overflow-hidden glass p-2 flex items-center justify-center mx-auto mb-2 shadow-lg">
-          <img src="/logo.png" alt="The Vantage Creative Logo" className="w-full h-full object-contain rounded-xl" />
+        <div className="w-16 h-16 rounded-2xl overflow-hidden glass p-2 flex items-center justify-center mx-auto mb-2 shadow-lg bg-white/95">
+          <img src="/evogrow-logo.png" alt="EvoGrow Logo" className="w-full h-full object-contain rounded-xl" />
         </div>
         <h1 className="font-display text-6xl md:text-8xl font-bold neon-text">404</h1>
         <h2 className="font-display text-2xl md:text-3xl font-semibold text-foreground">

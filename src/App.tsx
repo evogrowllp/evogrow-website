@@ -45,6 +45,7 @@ const App = () => (
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/team/maha-akshay" element={<MahaAkshay />} />
+                <Route path="/team/direk" element={<Daiwik />} />
                 <Route path="/team/daiwik" element={<Daiwik />} />
                 <Route path="/shader-demo" element={<ShaderDemo />} />
                 <Route path="*" element={<NotFound />} />

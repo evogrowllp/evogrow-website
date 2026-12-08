@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thevantagecreative.vercel.app/sitemap.xml
+Sitemap: https://evogrow.tech/sitemap.xml

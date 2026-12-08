@@ -30,11 +30,11 @@ const pageLinks = [
 ];
 
 const serviceItems = [
-  { label: "Branding", path: "/services" },
-  { label: "Web Design", path: "/services" },
-  { label: "UI/UX Design", path: "/services" },
-  { label: "Ad Creatives", path: "/services" },
-  { label: "Social Media Marketing", path: "/services" },
+  { label: "App Development", path: "/services#software" },
+  { label: "Website Development", path: "/services#software" },
+  { label: "Enterprise ERP Systems", path: "/services#software" },
+  { label: "Media & Content Production", path: "/services#media" },
+  { label: "Hardware R&D Roadmap", path: "/services#hardware-roadmap" },
 ];
 
 const Footer = () => (
@@ -44,18 +44,18 @@ const Footer = () => (
         <div className="md:col-span-2">
           <Link to="/" className="inline-flex items-center gap-3 font-display font-bold text-xl mb-3 group">
             <img
-              src="/logo.png"
-              alt="The Vantage Creative Logo"
-              className="w-8 h-8 rounded-lg object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+              src="/evogrow-logo.png"
+              alt="EvoGrow Logo"
+              className="w-9 h-9 rounded-lg bg-white/95 p-0.5 object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
             />
             <span>
-              <span className="text-foreground">The Vantage</span>{" "}
-              <span className="neon-text">Creative</span>
+              <span className="neon-text">evo</span>
+              <span className="text-foreground">grow</span>
             </span>
           </Link>
           <p className="text-muted-foreground text-sm max-w-sm leading-relaxed">
-            The only perspective that matters. We craft digital experiences that
-            turn heads and drive results.
+            Engineering scalable software and high-impact media today.
+            Building next-generation silicon and hardware for tomorrow.
           </p>
           <div className="flex gap-4 mt-6">
             {socialLinks.map(({ icon: Icon, label, href, external }) => (
@@ -107,10 +107,10 @@ const Footer = () => (
       </div>
       <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} The Vantage Creative. All rights reserved.
+          © {new Date().getFullYear()} EvoGrow. All rights reserved.
         </p>
         <p className="text-xs text-muted-foreground">
-          Crafted with precision & passion.
+          Software · Media Production · Hardware R&amp;D
         </p>
       </div>
     </div>
