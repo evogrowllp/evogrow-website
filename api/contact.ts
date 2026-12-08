@@ -107,7 +107,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   const rawBody = await parseBody(req);
   const validation = validateContactPayload(rawBody);
-  if (!validation.ok) {
+  if ("error" in validation) {
     sendJson(res, 400, { error: validation.error });
     return;
   }
