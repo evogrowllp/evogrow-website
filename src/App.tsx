@@ -32,7 +32,7 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-[#f5f5f2] text-[#121212]">
+        <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-white text-[#111317]">
           <Navbar />
           <main className="flex-1 relative z-10">
             <Suspense fallback={<PageLoader />}>

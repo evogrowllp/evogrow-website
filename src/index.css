@@ -4,49 +4,35 @@
 
 @layer base {
   :root {
-    --background: 60 14% 95%;        /* #f5f5f2 */
-    --foreground: 0 0% 7%;           /* #121212 */
+    --background: 0 0% 100%;          /* #ffffff */
+    --foreground: 220 15% 8%;         /* #111317 */
 
-    --card: 0 0% 100%;               /* #ffffff */
-    --card-foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 220 15% 8%;
 
-    --primary: 142 71% 36%;          /* refined emerald #16a34a */
+    --primary: 142 71% 38%;           /* EvoGrow Emerald #1ca34d */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 60 8% 91%;          /* #eaeae6 */
-    --secondary-foreground: 0 0% 15%;
+    --secondary: 220 20% 97%;
+    --secondary-foreground: 220 15% 15%;
 
-    --muted: 60 8% 91%;
-    --muted-foreground: 0 0% 45%;    /* #737373 */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 42%;
 
-    --accent: 175 77% 26%;           /* deep teal #0f766e */
+    --accent: 175 77% 32%;            /* Deep Teal #138f84 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 60 5% 86%;             /* #dcdcda */
-    --input: 60 5% 86%;
-    --ring: 0 0% 7%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 142 71% 38%;
 
     --radius: 0.75rem;
-
-    --neon-glow: 142 71% 36%;
-    --accent-glow: 175 77% 26%;
-    --glass-bg: 0 0% 100%;
-    --glass-border: 60 5% 86%;
-
-    --sidebar-background: 60 14% 95%;
-    --sidebar-foreground: 0 0% 12%;
-    --sidebar-primary: 0 0% 16%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 60 8% 91%;
-    --sidebar-accent-foreground: 0 0% 12%;
-    --sidebar-border: 60 5% 86%;
-    --sidebar-ring: 0 0% 7%;
   }
 }
 
@@ -56,13 +42,14 @@
   }
 
   body {
-    @apply bg-[#f5f5f2] text-[#121212] font-sans antialiased selection:bg-[#121212] selection:text-[#f5f5f2];
+    @apply bg-white text-[#111317] font-sans antialiased selection:bg-[#16a34a] selection:text-white;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   h1, h2 {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Barlow Condensed', 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.015em;
   }
 
   h3, h4, h5, h6 {
@@ -75,57 +62,15 @@
 }
 
 @layer utilities {
-  .font-serif-display {
-    font-family: 'Instrument Serif', Georgia, serif;
+  .font-condensed {
+    font-family: 'Barlow Condensed', 'Inter', sans-serif;
   }
 
   .font-mono-tech {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
 
-  /* Clean light editorial surfaces replacing old heavy dark glass */
-  .glass {
-    @apply bg-white border border-[#dcdcda] shadow-[0_1px_2px_rgba(0,0,0,0.03)];
-  }
-
-  .glass-strong {
-    @apply bg-[#f5f5f2]/95 backdrop-blur-md border-b border-[#dcdcda];
-  }
-
-  .neon-text {
-    @apply text-[#16a34a];
-  }
-
-  .neon-glow {
-    @apply shadow-[0_8px_24px_rgba(18,18,18,0.06)] border-[#bcbcb8];
-  }
-
-  .accent-glow {
-    @apply shadow-[0_8px_24px_rgba(15,118,110,0.08)] border-[#0f766e]/40;
-  }
-
-  .gradient-text {
-    @apply text-[#16a34a] italic;
-  }
-
-  .synnax-btn-primary {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%), linear-gradient(90deg, #242424 0%, #171717 100%);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 10px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-
-  .synnax-btn-primary:hover {
-    opacity: 0.92;
-  }
-
-  .synnax-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-[#dcdcda] bg-white px-3 py-1 text-xs font-medium text-[#525252];
-  }
-
   .section-padding {
     @apply px-6 md:px-12 lg:px-20 py-16 md:py-24;
-  }
-
-  .gutter-container {
-    @apply max-w-[1280px] mx-auto border-x border-[#dcdcda];
   }
 }
