@@ -181,7 +181,7 @@ const Contact = () => {
               <div className="flex items-center gap-2 p-3 rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] text-xs text-[#15803d]">
                 <CheckCircle2 size={16} className="shrink-0" />
                 <span>
-                  Message sent directly to evogrowllp@gmail.com. We&apos;ll get back to you soon.
+                  Message sent. We&apos;ll get back to you soon!
                 </span>
               </div>
             )}

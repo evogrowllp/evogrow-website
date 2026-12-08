@@ -96,7 +96,7 @@ describe("Contact Form Validation", () => {
     });
 
     expect(
-      await screen.findByText(/Message sent directly to evogrowllp@gmail\.com/i)
+      await screen.findByText(/Message sent\. We'll get back to you soon!/i)
     ).toBeInTheDocument();
   });
 });
