@@ -8,8 +8,8 @@ import {
   CircuitBoard,
   Cpu,
   ArrowRight,
+  Check,
 } from "lucide-react";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const activeDivisions = [
   {
@@ -41,7 +41,7 @@ const activeDivisions = [
     icon: Film,
     badge: "Active · Media Division",
     title: "Media Production & Content Development",
-    desc: "Led by Direk, our integrated media arm crafts commercial video, brand storytelling, and high-impact digital content ecosystems.",
+    desc: "Driven by our Media Production Team (including Daiwik), we craft commercial video, brand storytelling, and digital content ecosystems.",
     features: ["Video Production", "Content Strategy", "Brand Storytelling", "Campaign Creative"],
   },
 ];
@@ -64,164 +64,144 @@ const futureHardware = [
 ];
 
 const Services = () => (
-  <div className="pt-20">
-    <section className="section-padding">
-      <div className="max-w-5xl mx-auto text-center">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-primary text-sm font-semibold uppercase tracking-widest mb-4"
-        >
-          Divisions &amp; Capabilities
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+  <div className="bg-[#f5f5f2] text-[#121212]">
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container px-6 md:px-12 py-16 md:py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-6 break-words"
+          className="max-w-3xl"
         >
-          Execution today. <span className="gradient-text">Hardware tomorrow</span>.
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-muted-foreground text-lg max-w-2xl mx-auto"
-        >
-          EvoGrow currently focuses on delivering enterprise software and integrated
-          media production, while investing in long-term R&amp;D for motherboards and semiconductors.
-        </motion.p>
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#16a34a] mb-3">
+            Divisions &amp; Capabilities
+          </p>
+          <h1 className="font-serif-display text-4xl sm:text-6xl leading-[1.06] tracking-[-0.02em] text-[#121212] mb-5">
+            Execution today.{" "}
+            <span className="text-[#16a34a] italic">Hardware tomorrow.</span>
+          </h1>
+          <p className="text-[#525252] text-[16px] md:text-[17px] leading-relaxed">
+            EvoGrow currently focuses on delivering enterprise software and
+            integrated media production, while investing in a long-term R&amp;D
+            roadmap for motherboards and semiconductors.
+          </p>
+        </motion.div>
       </div>
     </section>
 
     {/* Active Divisions */}
-    <section className="section-padding pt-0">
-      <div className="max-w-7xl mx-auto">
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container px-6 md:px-12 py-16 md:py-20">
         <div className="mb-10">
-          <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-2">
-            Current Focus
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#16a34a] mb-2">
+            Phase 01 · Current Commercial Focus
           </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold">
-            Active <span className="gradient-text">Divisions</span>
+          <h2 className="font-serif-display text-3xl md:text-4xl text-[#121212]">
+            Active Divisions
           </h2>
         </div>
 
-        <div className="grid gap-8">
-          {activeDivisions.map((s, i) => (
-            <motion.div
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {activeDivisions.map((s) => (
+            <div
               id={s.id}
               key={s.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 group hover:neon-glow transition-all duration-500 scroll-mt-24"
+              className="bg-white border border-[#dcdcda] rounded-2xl p-8 flex flex-col justify-between scroll-mt-24 hover:border-[#b5b5b0] transition-colors"
             >
               <div>
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <s.icon className="text-primary" size={28} />
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="w-11 h-11 rounded-xl bg-[#f5f5f2] border border-[#dcdcda] flex items-center justify-center">
+                    <s.icon className="text-[#121212]" size={20} />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d]">
                     {s.badge}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-2xl text-foreground mb-3">
+                <h3 className="text-xl font-semibold text-[#121212] mb-2.5">
                   {s.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">
+                <p className="text-[#525252] leading-relaxed text-[14px] mb-6">
                   {s.desc}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 items-start content-start">
+
+              <div className="grid grid-cols-2 gap-2.5 pt-5 border-t border-[#efefef]">
                 {s.features.map((f) => (
-                  <span
-                    key={f}
-                    className="px-4 py-2 rounded-full text-sm bg-secondary text-secondary-foreground font-medium"
-                  >
-                    {f}
-                  </span>
+                  <div key={f} className="flex items-center gap-2 text-[13px] text-[#262626]">
+                    <Check size={14} className="text-[#16a34a] shrink-0" />
+                    <span>{f}</span>
+                  </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
     </section>
 
     {/* Future Hardware R&D */}
-    <section id="hardware-roadmap" className="section-padding pt-0 scroll-mt-24">
-      <div className="max-w-7xl mx-auto">
+    <section id="hardware-roadmap" className="border-b border-[#dcdcda] bg-[#fafaf8] scroll-mt-24">
+      <div className="gutter-container px-6 md:px-12 py-16 md:py-20">
         <div className="mb-10">
-          <p className="text-accent text-xs font-semibold uppercase tracking-widest mb-2">
-            Long-Term R&amp;D Pipeline
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#0f766e] mb-2">
+            Phase 02 · Long-Term R&amp;D Pipeline
           </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold">
-            Future <span className="gradient-text">Hardware &amp; Silicon</span>
+          <h2 className="font-serif-display text-3xl md:text-4xl text-[#121212]">
+            Future Hardware &amp; Silicon
           </h2>
         </div>
 
-        <div className="grid gap-8">
-          {futureHardware.map((s, i) => (
-            <motion.div
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {futureHardware.map((s) => (
+            <div
               key={s.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 group hover:accent-glow transition-all duration-500"
+              className="bg-white border border-[#dcdcda] rounded-2xl p-8 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-14 h-14 rounded-xl bg-accent/15 flex items-center justify-center">
-                    <s.icon className="text-accent" size={28} />
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="w-11 h-11 rounded-xl bg-[#f5f5f2] border border-[#dcdcda] flex items-center justify-center">
+                    <s.icon className="text-[#0f766e]" size={20} />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-accent/10 border border-accent/30 text-accent">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f5f5f2] border border-[#dcdcda] text-[#525252]">
                     {s.badge}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-2xl text-foreground mb-3">
+                <h3 className="text-xl font-semibold text-[#121212] mb-2.5">
                   {s.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">
+                <p className="text-[#525252] leading-relaxed text-[14px] mb-6">
                   {s.desc}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 items-start content-start">
+
+              <div className="grid grid-cols-2 gap-2.5 pt-5 border-t border-[#efefef]">
                 {s.features.map((f) => (
-                  <span
-                    key={f}
-                    className="px-4 py-2 rounded-full text-sm bg-secondary text-secondary-foreground font-medium"
-                  >
-                    {f}
-                  </span>
+                  <div key={f} className="flex items-center gap-2 text-[13px] text-[#262626]">
+                    <Check size={14} className="text-[#0f766e] shrink-0" />
+                    <span>{f}</span>
+                  </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-      </div>
-    </section>
 
-    <section className="section-padding bg-card/30 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-2xl mx-auto"
-      >
-        <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-          Build with <span className="gradient-text">EvoGrow</span>.
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          Looking for enterprise software, media production, or strategic partnership?
-        </p>
-        <LiquidButton asChild size="xxl" variant="default">
-          <Link to="/contact">
-            Get in Touch <ArrowRight className="ml-1 size-5" />
+        <div className="mt-12 bg-white border border-[#dcdcda] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 className="font-serif-display text-3xl text-[#121212] mb-1">
+              Ready to build with EvoGrow?
+            </h3>
+            <p className="text-sm text-[#525252]">
+              Discuss enterprise software, media production, or strategic partnership.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="synnax-btn-primary inline-flex items-center gap-2 h-11 px-6 rounded-[10px] text-sm font-semibold text-white shrink-0"
+          >
+            Get in Touch <ArrowRight size={16} />
           </Link>
-        </LiquidButton>
-      </motion.div>
+        </div>
+      </div>
     </section>
   </div>
 );

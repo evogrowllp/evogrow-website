@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Target, Eye, Zap } from "lucide-react";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const values = [
   {
@@ -23,215 +22,177 @@ const values = [
 
 const team = [
   { name: "Maha Akshay", role: "Founder", img: "/team-member-1.jpg", link: "/team/maha-akshay" },
-  { name: "Direk", role: "Head of Media Production", img: "/daiwik.jpg", link: "/team/direk" },
+  { name: "Daiwik", role: "Media Production Team", img: "/daiwik.jpg", link: "/team/daiwik" },
 ];
 
 const About = () => (
-  <div className="pt-20">
-    <section className="section-padding">
-      <div className="max-w-5xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-primary text-sm font-semibold uppercase tracking-widest mb-4"
-        >
-          About EvoGrow
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+  <div className="bg-[#f5f5f2] text-[#121212]">
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container px-6 md:px-12 py-16 md:py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-8 break-words"
+          className="max-w-3xl"
         >
-          Software &amp; Media Today.{" "}
-          <span className="gradient-text">Hardware Tomorrow</span>.
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-3xl"
-        >
-          EvoGrow is a next-generation technology startup bridging software
-          engineering, media production, and future hardware innovation. Today,
-          our active operations focus on building scalable apps, web platforms,
-          enterprise ERP systems, and high-impact media content — laying the
-          operational and capital foundation for our upcoming R&amp;D in
-          motherboards and semiconductors.
-        </motion.p>
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#16a34a] mb-3">
+            About EvoGrow
+          </p>
+          <h1 className="font-serif-display text-4xl sm:text-6xl leading-[1.06] tracking-[-0.02em] text-[#121212] mb-6">
+            Software &amp; Media Today.{" "}
+            <span className="text-[#16a34a] italic">Hardware Tomorrow.</span>
+          </h1>
+          <p className="text-[#525252] text-[16px] md:text-[17px] leading-relaxed">
+            EvoGrow is a next-generation technology startup bridging software
+            engineering, media production, and future hardware innovation. Today,
+            our active operations focus on building scalable apps, web platforms,
+            enterprise ERP systems, and high-impact media content — laying the
+            operational and capital foundation for our upcoming R&amp;D in
+            motherboards and semiconductors.
+          </p>
+        </motion.div>
       </div>
     </section>
 
-    <section className="section-padding overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
-            Leadership
+    {/* Team */}
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container px-6 md:px-12 py-16 md:py-20">
+        <div className="mb-12">
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#737373] mb-2">
+            People
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold">
-            Executive <span className="gradient-text">team</span>.
+          <h2 className="font-serif-display text-3xl md:text-5xl text-[#121212]">
+            Leadership &amp; Team
           </h2>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {team.map((member, i) => (
-            <motion.div
-              key={member.name || `member-${i}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl">
+          {team.map((member) => (
+            <Link
+              key={member.name}
+              to={member.link}
+              className="group block bg-white border border-[#dcdcda] rounded-2xl p-4 hover:border-[#b5b5b0] transition-colors"
             >
-              <Link to={member.link} className="group block cursor-pointer">
-                <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
-                  <img
-                    src={member.img}
-                    alt={`Portrait of ${member.name}`}
-                    width={600}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 object-[75%_center]"
-                  />
-                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <h3 className="font-display font-semibold text-xl text-foreground mb-1 min-h-[28px] group-hover:text-primary transition-colors">
+              <div className="relative overflow-hidden rounded-xl mb-4 aspect-square bg-[#f5f5f2]">
+                <img
+                  src={member.img}
+                  alt={`Portrait of ${member.name}`}
+                  width={600}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 object-[75%_center]"
+                />
+              </div>
+              <div className="px-2 pb-2">
+                <h3 className="font-semibold text-lg text-[#121212] group-hover:text-[#16a34a] transition-colors">
                   {member.name}
                 </h3>
-                <p className="text-muted-foreground text-sm uppercase tracking-widest font-medium min-h-[20px]">
+                <p className="font-mono-tech text-xs text-[#737373] uppercase tracking-wider mt-1">
                   {member.role}
                 </p>
-              </Link>
-            </motion.div>
+              </div>
+            </Link>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="section-padding bg-card/30">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="glass rounded-2xl p-6 sm:p-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              Our <span className="gradient-text">thesis</span>
-            </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed text-sm">
-              <p>
-                EvoGrow was founded by Maha Akshay with a clear conviction: the
-                most resilient technology companies own both the digital platforms
-                businesses run on and the narrative engines that scale them.
-              </p>
-              <p>
-                In our current phase, we deliver mission-critical software — mobile
-                applications, web platforms, and enterprise ERP systems — alongside
-                full-scale media production and content development led by Direk.
-              </p>
-              <p>
-                As we scale our commercial software and media divisions, EvoGrow is
-                systematically building toward our long-term hardware roadmap:
-                designing custom motherboards and semiconductor architectures for
-                the next era of computing.
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="space-y-6"
-        >
-          <div className="glass rounded-2xl p-8 text-center">
-            <p className="font-display text-5xl font-bold neon-text">3 Pillars</p>
-            <p className="text-muted-foreground text-sm mt-2">
-              Software · Media Production · Hardware R&amp;D
+    {/* Thesis & Pillars */}
+    <section className="border-b border-[#dcdcda] bg-[#fafaf8]">
+      <div className="gutter-container grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#dcdcda]">
+        <div className="p-8 md:p-14">
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#16a34a] mb-3">
+            Company Thesis
+          </p>
+          <h2 className="font-serif-display text-3xl md:text-4xl text-[#121212] mb-5">
+            How we build enduring value.
+          </h2>
+          <div className="space-y-4 text-[#525252] leading-relaxed text-[15px]">
+            <p>
+              EvoGrow was founded by Maha Akshay with a clear conviction: the
+              most resilient technology companies own both the digital platforms
+              businesses run on and the media engines that scale them.
+            </p>
+            <p>
+              In our current phase, we deliver mission-critical software — mobile
+              applications, web platforms, and enterprise ERP systems — alongside
+              full-scale media production and content development.
+            </p>
+            <p>
+              As our software and media divisions scale, EvoGrow is building
+              toward our Phase 2 hardware roadmap: designing custom motherboards
+              and semiconductor architectures for the next era of computing.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="glass rounded-2xl p-8 text-center">
-              <p className="font-display text-4xl font-bold text-foreground">Phase 1</p>
-              <p className="text-muted-foreground text-sm mt-2">
+        </div>
+
+        <div className="p-8 md:p-14 flex flex-col justify-center gap-4">
+          <div className="bg-white border border-[#dcdcda] rounded-2xl p-7">
+            <p className="font-serif-display text-4xl text-[#16a34a]">3 Pillars</p>
+            <p className="text-[#525252] text-sm mt-1">
+              Software Engineering · Media Production · Hardware R&amp;D
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white border border-[#dcdcda] rounded-2xl p-6">
+              <p className="font-serif-display text-3xl text-[#121212]">Phase 1</p>
+              <p className="text-[#737373] text-xs mt-1">
                 Apps, Web, ERP &amp; Media
               </p>
             </div>
-            <div className="glass rounded-2xl p-8 text-center">
-              <p className="font-display text-4xl font-bold text-foreground">Phase 2</p>
-              <p className="text-muted-foreground text-sm mt-2">
+            <div className="bg-white border border-[#dcdcda] rounded-2xl p-6">
+              <p className="font-serif-display text-3xl text-[#121212]">Phase 2</p>
+              <p className="text-[#737373] text-xs mt-1">
                 Motherboards &amp; Silicon
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
 
-    <section className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
-            Our Principles
+    {/* Principles */}
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container">
+        <div className="px-6 md:px-12 pt-16 pb-10 border-b border-[#dcdcda]">
+          <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#737373] mb-2">
+            Principles
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold">
-            What drives <span className="gradient-text">EvoGrow</span>.
+          <h2 className="font-serif-display text-3xl md:text-5xl text-[#121212]">
+            What drives EvoGrow.
           </h2>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {values.map((v, i) => (
-            <motion.div
-              key={v.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              className="glass rounded-2xl p-8 text-center hover:neon-glow transition-all duration-500"
-            >
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-5">
-                <v.icon className="text-primary" size={28} />
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#dcdcda]">
+          {values.map((v) => (
+            <div key={v.title} className="p-8 md:p-12">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#dcdcda] flex items-center justify-center mb-5">
+                <v.icon className="text-[#121212]" size={18} />
               </div>
-              <h3 className="font-display font-semibold text-xl text-foreground mb-3">
+              <h3 className="font-semibold text-lg text-[#121212] mb-2">
                 {v.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-[#525252] leading-relaxed">
                 {v.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="section-padding bg-card/30 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-2xl mx-auto"
-      >
-        <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-          Partner with <span className="gradient-text">EvoGrow</span>.
+    <section className="border-b border-[#dcdcda]">
+      <div className="gutter-container px-6 md:px-12 py-16 text-center">
+        <h2 className="font-serif-display text-3xl md:text-5xl text-[#121212] mb-6">
+          Partner with EvoGrow.
         </h2>
-        <LiquidButton asChild size="xxl" variant="default">
-          <Link to="/contact">
-            Let&apos;s Talk <ArrowRight className="ml-1 size-5" />
-          </Link>
-        </LiquidButton>
-      </motion.div>
+        <Link
+          to="/contact"
+          className="synnax-btn-primary inline-flex items-center gap-2 h-11 px-6 rounded-[10px] text-sm font-semibold text-white"
+        >
+          Let&apos;s Talk <ArrowRight size={16} />
+        </Link>
+      </div>
     </section>
   </div>
 );

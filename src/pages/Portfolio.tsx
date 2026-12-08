@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
 
 const projects = [
   { title: "Nexus Brand Identity", category: "Branding", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=500&fit=crop" },
@@ -55,11 +54,11 @@ const Portfolio = () => (
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent flex flex-col justify-end p-8">
-                  <p className="text-xs text-primary uppercase tracking-widest mb-1 font-semibold">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-8">
+                  <p className="font-mono-tech text-xs text-[#4ade80] uppercase tracking-widest mb-1 font-semibold">
                     {p.category}
                   </p>
-                  <h2 className="font-display font-bold text-2xl text-foreground">
+                  <h2 className="font-serif-display text-2xl text-white">
                     {p.title}
                   </h2>
                 </div>
@@ -83,11 +82,12 @@ const Portfolio = () => (
         <p className="text-muted-foreground mb-8">
           Let's create an unforgettable experience together.
         </p>
-        <LiquidButton asChild size="xxl" variant="default">
-          <Link to="/contact">
-            Start Your Project <ArrowRight className="ml-1 size-5" />
-          </Link>
-        </LiquidButton>
+        <Link
+          to="/contact"
+          className="synnax-btn-primary inline-flex items-center gap-2 h-11 px-6 rounded-[10px] text-sm font-semibold text-white"
+        >
+          Start Your Project <ArrowRight size={16} />
+        </Link>
       </motion.div>
     </section>
   </div>

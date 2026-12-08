@@ -4,88 +4,85 @@ import { Instagram, Linkedin, ArrowLeft } from "lucide-react";
 
 const Daiwik = () => {
   return (
-    <div className="pt-24 pb-20">
-      <section className="section-padding pt-0">
-        <div className="max-w-4xl mx-auto">
-          {/* Back button */}
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded py-1 px-2 -ml-2"
+    <div className="bg-[#f5f5f2] text-[#121212]">
+      <div className="gutter-container px-6 md:px-12 py-14 md:py-20">
+        <Link
+          to="/about"
+          className="inline-flex items-center gap-2 text-sm text-[#737373] hover:text-[#121212] transition-colors mb-10"
+        >
+          <ArrowLeft size={16} /> Back to About
+        </Link>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="md:col-span-5 aspect-square rounded-2xl overflow-hidden bg-white border border-[#dcdcda] p-2"
           >
-            <ArrowLeft size={16} /> Back to About
-          </Link>
+            <img
+              src="/daiwik.jpg"
+              alt="Portrait of Daiwik"
+              width={600}
+              height={600}
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover rounded-xl object-[75%_center]"
+              onError={(e) => {
+                e.currentTarget.src =
+                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop";
+              }}
+            />
+          </motion.div>
 
-          <div className="flex flex-col md:flex-row gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden glass p-2"
-            >
-                <img
-                src="/daiwik.jpg"
-                alt="Portrait of Direk"
-                width={600}
-                height={600}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover rounded-xl object-[75%_center]"
-                onError={(e) => {
-                  e.currentTarget.src =
-                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop";
-                }}
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-              className="w-full md:w-1/2 space-y-6"
-            >
-              <div>
-                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-2">
-                  Direk
-                </h1>
-                <p className="text-xl text-primary font-medium tracking-wide uppercase">Head of Media Production</p>
-              </div>
-
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                Leading media production and content development at EvoGrow. Crafting high-impact visual storytelling, commercial productions, and digital content ecosystems that power brand growth.
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="md:col-span-7 space-y-6"
+          >
+            <div>
+              <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#16a34a] mb-2">
+                Media Production Team
               </p>
+              <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl text-[#121212]">
+                Daiwik
+              </h1>
+            </div>
 
-              <div className="space-y-4 pt-4">
-                <h2 className="font-display text-2xl font-bold text-foreground">Connect</h2>
-                <div className="flex flex-col gap-4">
-                  <a
-                    href="https://www.linkedin.com/in/daiwik-mistry-7045a6275?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all group"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
-                      <Linkedin className="text-primary" size={20} />
-                    </div>
-                    <span className="font-medium text-lg">LinkedIn</span>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                  <a
-                    href="https://www.instagram.com/daiwik_photo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl glass hover:neon-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all group"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
-                      <Instagram className="text-primary" size={20} />
-                    </div>
-                    <span className="font-medium text-lg">Instagram</span>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </div>
+            <p className="text-[#525252] text-[16px] leading-relaxed">
+              Part of EvoGrow&apos;s Media Production Team, driving commercial
+              production, visual storytelling, and digital content development
+              that elevate brand and product launches.
+            </p>
+
+            <div className="space-y-3 pt-2">
+              <h2 className="font-mono-tech text-[11px] uppercase tracking-widest text-[#737373]">
+                Connect
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-sm">
+                <a
+                  href="https://www.linkedin.com/in/daiwik-mistry-7045a6275?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#dcdcda] hover:border-[#121212] transition-colors"
+                >
+                  <Linkedin className="text-[#121212]" size={18} />
+                  <span className="font-medium text-sm">LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/daiwik_photo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#dcdcda] hover:border-[#121212] transition-colors"
+                >
+                  <Instagram className="text-[#121212]" size={18} />
+                  <span className="font-medium text-sm">Instagram</span>
+                </a>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

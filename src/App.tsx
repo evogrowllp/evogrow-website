@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import { ShaderAnimation } from "@/components/ui/shader-lines";
 
 // Code-split all page routes for fast initial paint
 const Index = lazy(() => import("./pages/Index"));
@@ -33,8 +32,7 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col relative overflow-x-hidden">
-          <ShaderAnimation />
+        <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-[#f5f5f2] text-[#121212]">
           <Navbar />
           <main className="flex-1 relative z-10">
             <Suspense fallback={<PageLoader />}>
@@ -45,7 +43,6 @@ const App = () => (
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/team/maha-akshay" element={<MahaAkshay />} />
-                <Route path="/team/direk" element={<Daiwik />} />
                 <Route path="/team/daiwik" element={<Daiwik />} />
                 <Route path="/shader-demo" element={<ShaderDemo />} />
                 <Route path="*" element={<NotFound />} />
