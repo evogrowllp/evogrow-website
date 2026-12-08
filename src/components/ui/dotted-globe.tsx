@@ -216,7 +216,7 @@ export function DottedGlobe({ className = "" }: { className?: string }) {
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
-            ctx.font = "600 10px 'JetBrains Mono', monospace";
+            ctx.font = "600 10px 'Plus Jakarta Sans', sans-serif";
             ctx.fillStyle = "#111317";
             ctx.fillText(h.label, h.p.x + 8, h.p.y + 3);
           }

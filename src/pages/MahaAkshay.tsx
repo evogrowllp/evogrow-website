@@ -30,11 +30,11 @@ const MahaAkshay = () => {
           </div>
 
           <div className="md:col-span-7 space-y-5">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#16a34a]">
-              FOUNDER
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a]">
+              Founder
             </p>
-            <h1 className="font-condensed font-extrabold uppercase text-[52px] sm:text-[64px] leading-[0.9] text-[#111317]">
-              MAHA AKSHAY
+            <h1 className="font-bold text-[40px] sm:text-[52px] leading-[1.1] text-[#0f172a]">
+              Maha Akshay
             </h1>
             <p className="text-[#5d6270] text-[16px] leading-relaxed max-w-lg">
               Founder of EvoGrow, leading software engineering, media

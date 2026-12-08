@@ -1,96 +1,115 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { completedProjects, type ProjectCategory } from "@/data/evogrowData";
 
-const projects = [
-  { title: "Nexus Brand Identity", category: "Branding", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=500&fit=crop" },
-  { title: "Orbit SaaS Platform", category: "Web Design", img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=500&fit=crop" },
-  { title: "Pulse App Redesign", category: "UI/UX", img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=500&fit=crop" },
-  { title: "Aura Cosmetics Campaign", category: "Ad Creatives", img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=500&fit=crop" },
-  { title: "Vertex Fintech Branding", category: "Branding", img: "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=600&h=500&fit=crop" },
-  { title: "Bloom E-commerce", category: "Web Design", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=500&fit=crop" },
-  { title: "Zenith Fitness App", category: "UI/UX", img: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=600&h=500&fit=crop" },
-  { title: "Prism Social Campaign", category: "Social Media", img: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&h=500&fit=crop" },
-];
+type FilterTab = "All" | ProjectCategory;
+const tabs: FilterTab[] = ["All", "ERP Systems", "Websites", "Apps"];
 
-const Portfolio = () => (
-  <div className="pt-24 pb-20">
-    <section className="section-padding pt-0">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-4">
-            Portfolio
+const Portfolio = () => {
+  const [filter, setFilter] = useState<FilterTab>("All");
+
+  const filtered =
+    filter === "All"
+      ? completedProjects
+      : completedProjects.filter((p) => p.category === filter);
+
+  return (
+    <div className="bg-white text-[#1e293b]">
+      <section className="py-16 md:py-24 border-b border-[#e2e8f0]">
+        <div className="max-w-[1380px] mx-auto px-6 md:px-14">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a] mb-3">
+            Completed Projects
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold mb-6 break-words">
-            Our <span className="gradient-text">work</span>.
+          <h1 className="font-bold text-[40px] sm:text-[56px] leading-[1.08] tracking-[-0.03em] text-[#0f172a] mb-4">
+            10 production systems delivered.
           </h1>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            A curated selection of projects that showcase our craft, creativity,
-            and commitment to excellence.
+          <p className="text-[#526071] text-[16px] max-w-xl mb-8">
+            Explore our completed portfolio across 4 enterprise ERP systems, 3
+            websites, and 3 mobile applications.
           </p>
-        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 4) * 0.1 }}
-              className="group"
-            >
-              <div className="relative overflow-hidden rounded-2xl border border-glass-border">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  width={600}
-                  height={500}
-                  className="w-full h-72 md:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-8">
-                  <p className="font-mono-tech text-xs text-[#4ade80] uppercase tracking-widest mb-1 font-semibold">
-                    {p.category}
+          <div className="flex flex-wrap gap-2">
+            {tabs.map((tab) => {
+              const count =
+                tab === "All"
+                  ? completedProjects.length
+                  : completedProjects.filter((p) => p.category === tab).length;
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                    active
+                      ? "bg-[#16a34a] text-white border-[#16a34a]"
+                      : "bg-white text-[#526071] border-[#e2e8f0] hover:border-[#cbd5e1] hover:text-[#0f172a]"
+                  }`}
+                >
+                  {tab} ({count})
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-[#f8fafc]">
+        <div className="max-w-[1380px] mx-auto px-6 md:px-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((project) => (
+              <div
+                key={project.id}
+                className="group overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all"
+              >
+                <div className="relative h-52 overflow-hidden bg-[#f1f5f9]">
+                  <img
+                    src={project.img}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3.5 left-3.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#0f172a] shadow-sm">
+                    {project.category}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <p className="text-[11px] font-semibold text-[#16a34a] mb-1">
+                    {project.stack}
                   </p>
-                  <h2 className="font-serif-display text-2xl text-white">
-                    {p.title}
+                  <h2 className="font-bold text-[18px] text-[#0f172a] mb-2">
+                    {project.title}
                   </h2>
+                  <p className="text-[13px] text-[#526071] leading-relaxed">
+                    {project.summary}
+                  </p>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+            ))}
+          </div>
 
-    <section className="section-padding bg-card/30 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-2xl mx-auto"
-      >
-        <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-          Have a vision for your <span className="gradient-text">brand</span>?
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          Let's create an unforgettable experience together.
-        </p>
-        <Link
-          to="/contact"
-          className="synnax-btn-primary inline-flex items-center gap-2 h-11 px-6 rounded-[10px] text-sm font-semibold text-white"
-        >
-          Start Your Project <ArrowRight size={16} />
-        </Link>
-      </motion.div>
-    </section>
-  </div>
-);
+          <div className="mt-14 rounded-2xl border border-[#e2e8f0] bg-white p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-bold text-2xl sm:text-3xl text-[#0f172a] mb-1">
+                Have an ERP, web, or app project in mind?
+              </h2>
+              <p className="text-sm text-[#526071]">
+                Talk to our engineering and media production team.
+              </p>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors shrink-0"
+            >
+              Start a Project <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
 
 export default Portfolio;

@@ -10,7 +10,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!form.name.trim()) {
@@ -37,32 +37,54 @@ const Contact = () => {
     }
 
     setIsSubmitting(true);
+    setIsSent(false);
 
-    const subject = `New Project / Investor Inquiry from ${form.name}`;
-    const body = `New Inquiry from EvoGrow Website:\n\nName: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
-    const mailtoUrl = `mailto:maha30r@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
+      });
 
-    toast({
-      title: "Opening Email Client...",
-      description: "Connecting you with maha30r@gmail.com.",
-    });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to send your message right now.");
+      }
 
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-      setIsSubmitting(false);
+      setForm({ name: "", email: "", message: "" });
       setIsSent(true);
-    }, 600);
+      toast({
+        title: "Message Sent!",
+        description: "Your inquiry has been delivered to evogrowllp@gmail.com.",
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Failed to send message. Please email evogrowllp@gmail.com directly.";
+      toast({
+        title: "Delivery failed",
+        description: message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="bg-white text-[#111317] py-16 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-14">
         <div className="mb-12">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#16a34a] mb-3">
-            CONTACT
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a] mb-3">
+            Contact
           </p>
-          <h1 className="font-condensed font-extrabold uppercase text-[56px] sm:text-[70px] leading-[0.88] text-[#111317] mb-4">
-            LET&apos;S BUILD TOGETHER.
+          <h1 className="font-bold text-[40px] sm:text-[54px] leading-[1.08] tracking-[-0.03em] text-[#0f172a] mb-4">
+            Let&apos;s build together.
           </h1>
           <p className="text-[#5d6270] text-[16px] max-w-lg">
             Apps, websites, ERP systems, media production, or investor inquiries.
@@ -78,10 +100,10 @@ const Contact = () => {
               <div>
                 <p className="font-semibold text-[#111317] text-sm">Email</p>
                 <a
-                  href="mailto:maha30r@gmail.com"
+                  href="mailto:evogrowllp@gmail.com"
                   className="text-[#5d6270] text-sm hover:text-[#16a34a] transition-colors"
                 >
-                  maha30r@gmail.com
+                  evogrowllp@gmail.com
                 </a>
               </div>
             </div>
@@ -159,7 +181,7 @@ const Contact = () => {
               <div className="flex items-center gap-2 p-3 rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] text-xs text-[#15803d]">
                 <CheckCircle2 size={16} className="shrink-0" />
                 <span>
-                  Email client prompted. If it didn&apos;t open automatically, email maha30r@gmail.com
+                  Message sent directly to evogrowllp@gmail.com. We&apos;ll get back to you soon.
                 </span>
               </div>
             )}
@@ -167,7 +189,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-full bg-[#16a34a] hover:bg-[#15803d] font-mono-tech text-xs uppercase tracking-[0.12em] font-semibold text-white transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-sm font-semibold text-white transition-colors disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>Sending... <Loader2 className="size-4 animate-spin" /></>

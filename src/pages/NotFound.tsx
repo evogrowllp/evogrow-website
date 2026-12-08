@@ -15,8 +15,8 @@ const NotFound = () => {
         <div className="w-12 h-12 rounded-xl border border-[#e5e7eb] p-1.5 flex items-center justify-center mx-auto">
           <img src="/evogrow-logo.png" alt="EvoGrow Logo" className="w-full h-full object-contain" />
         </div>
-        <h1 className="font-condensed font-extrabold text-6xl text-[#111317]">404</h1>
-        <h2 className="font-condensed font-bold uppercase text-2xl text-[#111317]">
+        <h1 className="font-bold text-6xl text-[#0f172a]">404</h1>
+        <h2 className="font-bold text-2xl text-[#0f172a]">
           Page Not Found
         </h2>
         <p className="text-[#5d6270] text-sm leading-relaxed">

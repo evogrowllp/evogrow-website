@@ -17,7 +17,7 @@ const socialLinks = [
   {
     icon: Mail,
     label: "Email",
-    href: "mailto:maha30r@gmail.com",
+    href: "mailto:evogrowllp@gmail.com",
     external: false,
   },
 ];
@@ -26,18 +26,18 @@ const Footer = () => (
   <footer className="bg-[#0b0f17] text-white border-t border-white/10">
     <div className="max-w-[1380px] mx-auto px-6 md:px-14 py-16 md:py-20 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-8">
       <div>
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#4ade80] mb-3">
-          EVOGROW
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#4ade80] mb-3">
+          EvoGrow
         </p>
-        <h2 className="font-condensed font-extrabold uppercase text-[44px] sm:text-[60px] leading-[0.9] text-white">
-          READY TO BUILD WITH US?
+        <h2 className="font-bold text-[34px] sm:text-[48px] leading-[1.08] text-white">
+          Ready to build with us?
         </h2>
       </div>
       <Link
         to="/contact"
-        className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white font-mono-tech text-[11px] font-medium uppercase tracking-[0.12em] transition-colors shrink-0"
+        className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors shrink-0"
       >
-        PARTNER WITH US <ArrowUpRight size={15} />
+        Partner With Us <ArrowUpRight size={15} />
       </Link>
     </div>
 
@@ -49,9 +49,9 @@ const Footer = () => (
           className="w-8 h-8 rounded-md bg-white p-0.5 object-contain"
         />
         <div>
-          <span className="font-condensed font-extrabold uppercase text-[22px] tracking-tight">
-            <span className="text-[#4ade80]">EVO</span>
-            <span className="text-white">GROW</span>
+          <span className="font-bold text-[20px] tracking-tight">
+            <span className="text-[#4ade80]">evo</span>
+            <span className="text-white">grow</span>
           </span>
           <p className="text-xs text-white/55">
             Software · Media Production · Hardware R&amp;D
@@ -59,9 +59,10 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-6 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-white/70">
+      <div className="flex flex-wrap items-center gap-6 text-sm text-white/75">
         <Link to="/" className="hover:text-white transition-colors">Home</Link>
         <Link to="/services" className="hover:text-white transition-colors">Divisions</Link>
+        <Link to="/portfolio" className="hover:text-white transition-colors">Projects</Link>
         <Link to="/about" className="hover:text-white transition-colors">About</Link>
         <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
       </div>

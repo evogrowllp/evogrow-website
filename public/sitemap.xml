@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://evogrow.tech/portfolio</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://evogrow.tech/about</loc>
     <priority>0.8</priority>
   </url>

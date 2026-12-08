@@ -1,0 +1,60 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { getInitials, teamMembers } from "@/data/team";
+import NotFound from "./NotFound";
+
+const TeamMember = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const member = teamMembers.find((m) => m.slug === slug);
+
+  if (!member) {
+    return <NotFound />;
+  }
+
+  return (
+    <div className="bg-white text-[#111317] py-16 md:py-24">
+      <div className="max-w-[1100px] mx-auto px-6 md:px-14">
+        <Link
+          to="/about"
+          className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#5d6270] hover:text-[#111317] transition-colors mb-10"
+        >
+          <ArrowLeft size={15} /> Back to About
+        </Link>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div className="md:col-span-5 aspect-square rounded-2xl overflow-hidden border border-[#e5e7eb] bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#14532d] flex items-center justify-center">
+            {member.img ? (
+              <img
+                src={member.img}
+                alt={`Portrait of ${member.name}`}
+                width={600}
+                height={600}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-[75%_center]"
+              />
+            ) : (
+              <span className="font-bold text-6xl tracking-tight text-white/90 select-none">
+                {getInitials(member.name)}
+              </span>
+            )}
+          </div>
+
+          <div className="md:col-span-7 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a]">
+              {member.role}
+            </p>
+            <h1 className="font-bold text-[40px] sm:text-[52px] leading-[1.1] text-[#0f172a]">
+              {member.name}
+            </h1>
+            <p className="text-[#5d6270] text-[16px] leading-relaxed max-w-lg">
+              {member.bio}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TeamMember;
