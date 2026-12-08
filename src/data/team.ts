@@ -42,8 +42,12 @@ export const teamMembers: TeamMember[] = [
     slug: "bezaleel-paul",
     name: "Bezaleel Paul",
     role: "Software Development",
-    bio: "Software Development at EvoGrow, building scalable web applications, mobile apps, and custom software systems.",
+    bio: "Software Developer and AI Engineer focused on building intelligent applications, AI-driven solutions, and scalable software systems.",
+    img: "/bezaleel-paul.jpg",
     link: "/team/bezaleel-paul",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/bezaleel-pauln?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    },
   },
   {
     slug: "lakshmi-narayan",

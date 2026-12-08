@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Briefcase, Instagram, Linkedin } from "lucide-react";
 import { getInitials, teamMembers } from "@/data/team";
 import NotFound from "./NotFound";
 
@@ -50,6 +50,41 @@ const TeamMember = () => {
             <p className="text-[#5d6270] text-[16px] leading-relaxed max-w-lg">
               {member.bio}
             </p>
+
+            {member.socials && (
+              <div className="flex flex-wrap gap-3 pt-2">
+                {member.socials.linkedin && (
+                  <a
+                    href={member.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[#e5e7eb] hover:border-[#16a34a] text-sm font-medium transition-colors"
+                  >
+                    <Linkedin size={16} /> LinkedIn
+                  </a>
+                )}
+                {member.socials.instagram && (
+                  <a
+                    href={member.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[#e5e7eb] hover:border-[#16a34a] text-sm font-medium transition-colors"
+                  >
+                    <Instagram size={16} /> Instagram
+                  </a>
+                )}
+                {member.socials.portfolio && (
+                  <a
+                    href={member.socials.portfolio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[#e5e7eb] hover:border-[#16a34a] text-sm font-medium transition-colors"
+                  >
+                    <Briefcase size={16} /> Portfolio
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
