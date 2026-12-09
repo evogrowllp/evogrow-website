@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 const activeDivisions = [
   {
     id: "software",
+    href: "/services/app-development",
     badge: "Active · Software",
     title: "App Development",
     desc: "Native and cross-platform iOS & Android apps engineered for speed.",
@@ -12,6 +13,7 @@ const activeDivisions = [
   },
   {
     id: "web-development",
+    href: "/services/website-development",
     badge: "Active · Software",
     title: "Website Development",
     desc: "High-converting corporate sites, SaaS portals, and modern web apps.",
@@ -20,6 +22,7 @@ const activeDivisions = [
   },
   {
     id: "erp-systems",
+    href: "/services/erp-systems",
     badge: "Active · Software",
     title: "ERP Systems",
     desc: "Unified enterprise resource planning for operations, finance, and teams.",
@@ -28,6 +31,7 @@ const activeDivisions = [
   },
   {
     id: "media",
+    href: "/services/media-production",
     badge: "Active · Media",
     title: "Media Production",
     desc: "Commercial video production and content development by our media team.",
@@ -78,10 +82,11 @@ const Services = () => (
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {activeDivisions.map((s) => (
-            <div
+            <Link
               id={s.id}
               key={s.title}
-              className="group overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white scroll-mt-24 hover:shadow-[0_14px_34px_rgba(15,23,42,0.07)] transition-all"
+              to={s.href}
+              className="group block overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white scroll-mt-24 hover:shadow-[0_14px_34px_rgba(15,23,42,0.07)] transition-all"
             >
               <div className="relative h-60 overflow-hidden">
                 <img
@@ -93,6 +98,9 @@ const Services = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/25 to-transparent" />
                 <span className="absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#16a34a] text-white">
                   {s.badge}
+                </span>
+                <span className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm text-white flex items-center justify-center group-hover:bg-[#16a34a] transition-colors">
+                  <ArrowUpRight size={16} />
                 </span>
                 <h2 className="absolute bottom-4 left-5 font-bold text-[24px] leading-snug text-white">
                   {s.title}
@@ -112,7 +120,7 @@ const Services = () => (
                   ))}
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

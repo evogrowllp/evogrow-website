@@ -18,7 +18,7 @@ const divisions = [
     desc: "Native and cross-platform mobile apps engineered for speed and scale.",
     img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&h=650&fit=crop",
     active: true,
-    href: "/services#software",
+    href: "/services/app-development",
   },
   {
     title: "Website Development",
@@ -26,7 +26,7 @@ const divisions = [
     desc: "High-converting web platforms, SaaS dashboards, and digital flagships.",
     img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=650&fit=crop",
     active: true,
-    href: "/services#web-development",
+    href: "/services/website-development",
   },
   {
     title: "ERP Systems",
@@ -34,7 +34,7 @@ const divisions = [
     desc: "Custom resource planning uniting operations, finance, and workflows.",
     img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=650&fit=crop",
     active: true,
-    href: "/services#erp-systems",
+    href: "/services/erp-systems",
   },
   {
     title: "Media Production",
@@ -42,7 +42,7 @@ const divisions = [
     desc: "Commercial production and content development by our media team.",
     img: "https://images.unsplash.com/photo-1579567761406-4684ee0c75b6?w=900&h=650&fit=crop",
     active: true,
-    href: "/services#media",
+    href: "/services/media-production",
   },
   {
     title: "Motherboards & Semiconductors",
