@@ -42,7 +42,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
     headline: "Native & cross-platform mobile apps engineered for speed.",
     intro:
       "We design, build, and scale iOS and Android applications that feel effortless in the hand. From consumer telehealth and FinTech apps to real-time fleet dispatch tools, our mobile engineering team focuses on 60fps responsiveness, offline reliability, and secure cloud synchronization.",
-    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&h=700&fit=crop",
+    img: "/divisions/app-dev.png",
     tags: ["iOS & Android", "Cross-Platform", "Cloud APIs", "Offline-First"],
     projectCategory: "Apps",
     processEyebrow: "How We Do It",
@@ -122,9 +122,9 @@ export const servicesData: Record<string, ServiceDetailData> = {
     headline: "High-converting corporate sites, SaaS portals, and modern web apps.",
     intro:
       "Your website is your highest-leverage growth engine. We engineer fast, responsive, and conversion-focused web platforms—ranging from flagship brand websites and interactive SaaS portals to custom headless e-commerce storefronts.",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=700&fit=crop",
+    img: "/divisions/web-dev.png",
     tags: ["SaaS Portals", "E-Commerce", "Performance", "SEO & Accessibility"],
-    projectCategory: "Websites",
+    projectCategory: undefined,
     processEyebrow: "How We Do It",
     processTitle: "Precision web engineering from first wireframe to edge deployment.",
     processSubtitle:
@@ -202,9 +202,9 @@ export const servicesData: Record<string, ServiceDetailData> = {
     headline: "Unified enterprise resource planning built and upgraded for scale.",
     intro:
       "Disconnected spreadsheets and rigid legacy software slow down every department. We engineer custom ERP platforms that unite inventory, manufacturing, finance, payroll, procurement, and field operations—and we modernize existing ERP systems without disrupting daily business.",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=700&fit=crop",
+    img: "/divisions/erp.png",
     tags: ["Custom ERP", "ERP Upgrades", "RBAC", "Live Analytics"],
-    projectCategory: "ERP Systems",
+    projectCategory: undefined,
     processEyebrow: "How We Develop Your ERP",
     processTitle: "Custom ERP engineering tailored to your exact operations.",
     processSubtitle:
@@ -232,7 +232,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
         step: "04",
         title: "Staged Rollout & Team Onboarding",
         description:
-          "Controlled pilot launch, role-specific staff training, live dashboards, and 99.9% uptime monitoring so operations run without friction.",
+          "Controlled pilot launch, role-specific staff training, live dashboards, and production observability so operations run without friction.",
       },
     ],
     secondaryEyebrow: "How We Upgrade Existing ERPs",
@@ -268,7 +268,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       "Automated invoicing, tax & payroll workflows",
       "Zero-downtime legacy data migration",
       "Real-time executive & ops dashboards",
-      "99.9% uptime SLA & ongoing support",
+      "Production monitoring & ongoing support",
     ],
     ctaTitle: "Ready to build or upgrade your ERP?",
     ctaSubtitle:
@@ -282,7 +282,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
     headline: "Commercial video production and digital content crafted in-house.",
     intro:
       "Great technology deserves equally compelling storytelling. Our dedicated media production team produces commercial brand films, product launch trailers, social campaigns, and motion graphics—handling everything from creative direction to final color grade.",
-    img: "https://images.unsplash.com/photo-1579567761406-4684ee0c75b6?w=1200&h=700&fit=crop",
+    img: "/divisions/media.png",
     tags: ["Video Production", "Brand Film", "Motion Design", "4K/6K Quality"],
     processEyebrow: "How We Do Media Productions",
     processTitle: "End-to-end production from concept to final master.",

@@ -31,13 +31,13 @@ const Daiwik = () => {
 
           <div className="md:col-span-7 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a]">
-              Media Production Team
+              Co-Founder, Media
             </p>
             <h1 className="font-bold text-[40px] sm:text-[52px] leading-[1.1] text-[#0f172a]">
               Daiwik
             </h1>
             <p className="text-[#5d6270] text-[16px] leading-relaxed max-w-lg">
-              Media Production Team at EvoGrow, crafting commercial production,
+              Co-Founder (Media) at EvoGrow, leading commercial production,
               visual storytelling, and digital content development.
             </p>
 

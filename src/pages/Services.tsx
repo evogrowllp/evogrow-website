@@ -8,7 +8,7 @@ const activeDivisions = [
     badge: "Active · Software",
     title: "App Development",
     desc: "Native and cross-platform iOS & Android apps engineered for speed.",
-    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&h=600&fit=crop",
+    img: "/divisions/app-dev.png",
     tags: ["iOS & Android", "Cross-Platform", "Cloud APIs"],
   },
   {
@@ -17,7 +17,7 @@ const activeDivisions = [
     badge: "Active · Software",
     title: "Website Development",
     desc: "High-converting corporate sites, SaaS portals, and modern web apps.",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=600&fit=crop",
+    img: "/divisions/web-dev.png",
     tags: ["SaaS Portals", "E-Commerce", "Performance"],
   },
   {
@@ -26,7 +26,7 @@ const activeDivisions = [
     badge: "Active · Software",
     title: "ERP Systems",
     desc: "Unified enterprise resource planning for operations, finance, and teams.",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=600&fit=crop",
+    img: "/divisions/erp.png",
     tags: ["Workflows", "RBAC", "Live Analytics"],
   },
   {
@@ -35,7 +35,7 @@ const activeDivisions = [
     badge: "Active · Media",
     title: "Media Production",
     desc: "Commercial video production and content development by our media team.",
-    img: "https://images.unsplash.com/photo-1579567761406-4684ee0c75b6?w=900&h=600&fit=crop",
+    img: "/divisions/media.png",
     tags: ["Video Production", "Content Dev", "Brand Film"],
   },
 ];
@@ -45,13 +45,13 @@ const futureHardware = [
     badge: "Future R&D",
     title: "Motherboards",
     desc: "Custom multi-layer system boards engineered for high-efficiency compute.",
-    img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=600&fit=crop",
+    img: "/divisions/hardware.png",
   },
   {
     badge: "Future R&D",
     title: "Semiconductors",
     desc: "Phase 2 silicon architecture research for next-generation workloads.",
-    img: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=900&h=600&fit=crop",
+    img: "/divisions/semiconductors.png",
   },
 ];
 
@@ -93,7 +93,7 @@ const Services = () => (
                   src={s.img}
                   alt={s.title}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/25 to-transparent" />
                 <span className="absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#16a34a] text-white">
@@ -138,10 +138,10 @@ const Services = () => (
             </h2>
           </div>
           <Link
-            to="/contact"
+            to="/contact?intent=investor"
             className="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold transition-colors shrink-0"
           >
-            Investor Inquiry <ArrowUpRight size={14} />
+            Request Investor Brief <ArrowUpRight size={14} />
           </Link>
         </div>
 

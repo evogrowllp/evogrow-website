@@ -1,26 +1,7 @@
 import { Link } from "react-router-dom";
-import { Instagram, Linkedin, Mail, ArrowUpRight } from "lucide-react";
-
-const socialLinks = [
-  {
-    icon: Instagram,
-    label: "Instagram",
-    href: "https://www.instagram.com/mac.9035?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
-    external: true,
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/maha-akshay-r-96690926a",
-    external: true,
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    href: "mailto:evogrowllp@gmail.com",
-    external: false,
-  },
-];
+import { ArrowUpRight } from "lucide-react";
+import { footerLinks } from "@/data/socials";
+import { EvoGrowMark } from "./EvoGrowMark";
 
 const Footer = () => (
   <footer className="bg-[#0b0f17] text-white border-t border-white/10">
@@ -33,21 +14,27 @@ const Footer = () => (
           Ready to build with us?
         </h2>
       </div>
-      <Link
-        to="/contact"
-        className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors shrink-0"
-      >
-        Partner With Us <ArrowUpRight size={15} />
-      </Link>
+      <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <Link
+          to="/contact?intent=pilot"
+          className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors"
+        >
+          Contact for Pilot <ArrowUpRight size={15} />
+        </Link>
+        <Link
+          to="/contact?intent=investor"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/20 hover:border-white/40 text-white text-sm font-semibold transition-colors"
+        >
+          Investor Brief
+        </Link>
+      </div>
     </div>
 
     <div className="max-w-[1380px] mx-auto px-6 md:px-14 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div className="flex items-center gap-3">
-        <img
-          src="/evogrow-logo.png"
-          alt="EvoGrow Logo"
-          className="w-8 h-8 rounded-md bg-white p-0.5 object-contain"
-        />
+        <div className="w-9 h-9 rounded-lg bg-white/95 p-1 flex items-center justify-center shrink-0">
+          <EvoGrowMark className="w-full h-full" />
+        </div>
         <div>
           <span className="font-bold text-[20px] tracking-tight">
             <span className="text-[#4ade80]">evo</span>
@@ -68,7 +55,7 @@ const Footer = () => (
       </div>
 
       <div className="flex gap-3">
-        {socialLinks.map(({ icon: Icon, label, href, external }) => (
+        {footerLinks.map(({ icon: Icon, label, href, external }) => (
           <a
             key={label}
             href={href}

@@ -1,142 +1,123 @@
-export type ProjectCategory = "ERP Systems" | "Websites" | "Apps";
+export type ProjectCategory = "Apps";
 
 export interface CompletedProject {
   id: string;
   title: string;
   category: ProjectCategory;
+  stage: string;
   summary: string;
   stack: string;
   img: string;
+  highlights: string[];
 }
 
 export const completedProjects: CompletedProject[] = [
-  // 4 ERP Systems
   {
-    id: "nexuscore-erp",
-    title: "NexusCore Manufacturing ERP",
-    category: "ERP Systems",
-    summary: "Multi-plant inventory, BOM scheduling, and supplier procurement in one platform.",
-    stack: "ERP · Inventory & Ops",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=540&fit=crop",
-  },
-  {
-    id: "ledgerflow-erp",
-    title: "LedgerFlow Finance & Billing ERP",
-    category: "ERP Systems",
-    summary: "Automated invoicing, tax compliance, payroll runs, and live P&L reporting.",
-    stack: "ERP · Finance & Payroll",
-    img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=540&fit=crop",
-  },
-  {
-    id: "meditrack-erp",
-    title: "MediTrack Supply Chain ERP",
-    category: "ERP Systems",
-    summary: "Batch-level warehouse tracking, cold-chain logs, and automated vendor dispatch.",
-    stack: "ERP · Logistics & QA",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=540&fit=crop",
-  },
-  {
-    id: "buildgrid-erp",
-    title: "BuildGrid Resource & Fleet ERP",
-    category: "ERP Systems",
-    summary: "Site workforce scheduling, equipment allocation, and contractor billing.",
-    stack: "ERP · Field Operations",
-    img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=540&fit=crop",
-  },
-
-  // 3 Websites
-  {
-    id: "veloce-web",
-    title: "Veloce Mobility Flagship",
-    category: "Websites",
-    summary: "High-speed product launch website with interactive specs and dealer booking.",
-    stack: "Website · Brand & Booking",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=540&fit=crop",
-  },
-  {
-    id: "aethercloud-web",
-    title: "AetherCloud SaaS Portal",
-    category: "Websites",
-    summary: "Conversion-focused SaaS website, interactive pricing calculator, and docs hub.",
-    stack: "Website · SaaS Platform",
-    img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=540&fit=crop",
-  },
-  {
-    id: "greenleaf-web",
-    title: "GreenLeaf Commerce Storefront",
-    category: "Websites",
-    summary: "Custom headless storefront with recurring subscriptions and instant checkout.",
-    stack: "Website · E-Commerce",
-    img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=540&fit=crop",
-  },
-
-  // 3 Apps
-  {
-    id: "pulsecare-app",
-    title: "PulseCare Telehealth App",
+    id: "drishti-clinical",
+    title: "Drishti — Clinical DR Screening App",
     category: "Apps",
-    summary: "iOS & Android patient app for video consults, lab reports, and reminders.",
-    stack: "Mobile App · iOS & Android",
-    img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=540&fit=crop",
-  },
-  {
-    id: "swiftroute-app",
-    title: "SwiftRoute Rider & Dispatch App",
-    category: "Apps",
-    summary: "Live GPS routing, offline proof-of-delivery, and instant fleet alerts.",
-    stack: "Mobile App · Real-Time GPS",
-    img: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&h=540&fit=crop",
-  },
-  {
-    id: "finlyst-app",
-    title: "Finlyst Expense & Wealth App",
-    category: "Apps",
-    summary: "Smart expense categorization, portfolio snapshots, and automated savings goals.",
-    stack: "Mobile App · FinTech",
-    img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=540&fit=crop",
+    stage: "Pilot-Ready Flagship",
+    summary:
+      "Offline-first Diabetic Retinopathy screening platform with calibrated INT8 edge inference, FastAPI clinic backend, and cross-platform Android, Windows, and Linux builds.",
+    stack: "App · INT8 Edge AI & FastAPI",
+    img: "/projects/drishti-clinical.png",
+    highlights: [
+      "100% offline INT8 edge inference for primary health clinics",
+      "Cross-platform Android APK, Windows, and Linux clinic bundles",
+      "FastAPI clinical backend with 10-subsystem verification harness",
+    ],
   },
 ];
 
 export const achievements = [
   {
-    metric: "10+",
-    label: "Completed Projects",
-    detail: "4 enterprise ERP systems, 3 web platforms, and 3 mobile apps delivered.",
+    metric: "100% Offline",
+    label: "INT8 Edge AI",
+    detail: "Calibrated Diabetic Retinopathy inference running on-device with zero cloud dependency.",
   },
   {
-    metric: "99.9%",
-    label: "Platform Reliability",
-    detail: "Production uptime across deployed client ERP and cloud applications.",
+    metric: "3 Platforms",
+    label: "Cross-Platform Builds",
+    detail: "Drishti ships natively across Android APK, Windows, and Linux clinic workstations.",
   },
   {
-    metric: "2 Engines",
-    label: "Active Focus",
-    detail: "Software engineering and in-house media production driving growth today.",
+    metric: "10 Subsystems",
+    label: "Verified Clinical Stack",
+    detail: "FastAPI clinical backend hardened with an automated 10-subsystem verification harness.",
   },
   {
-    metric: "Phase 2",
-    label: "Hardware R&D",
-    detail: "Advancing long-term research in custom motherboards and semiconductors.",
+    metric: "4 Active",
+    label: "Commercial Divisions",
+    detail: "App, Web, ERP, and Media Production driving revenue toward Phase 2 silicon R&D.",
   },
 ];
 
-export const testimonials = [
+export const capitalBridge = [
   {
-    quote:
-      "EvoGrow replaced three disconnected spreadsheets with one custom ERP system. Our inventory and billing cycles dropped from days to minutes.",
-    name: "Rohan Kulkarni",
-    role: "Operations Director, NexusCore Industries",
+    step: "01",
+    tag: "Cash-Flow Engine",
+    title: "Commercial Software & Media",
+    detail:
+      "Enterprise apps, web platforms, ERP systems, and in-house media production generate operating revenue without heavy burn.",
   },
   {
-    quote:
-      "Having software engineering and media production under one team made our product launch effortless. Both the mobile app and launch film delivered real traction.",
-    name: "Ananya Verma",
-    role: "Co-Founder, PulseCare Health",
+    step: "02",
+    tag: "Flagship Product",
+    title: "Drishti Edge Clinical AI",
+    detail:
+      "Proves our offline-first AI architecture in real clinics—validating deployment workflows, regulatory readiness, and edge compute constraints.",
   },
   {
-    quote:
-      "Clean engineering, transparent timelines, and a web platform that immediately lifted enterprise demo conversions.",
-    name: "Vikram Nair",
-    role: "VP of Growth, AetherCloud",
+    step: "03",
+    tag: "Long-Term Moat",
+    title: "Phase 2 Hardware & Silicon",
+    detail:
+      "Insights from running edge AI in constrained environments directly inform our Phase 2 roadmap in custom motherboards and semiconductors.",
+  },
+];
+
+export const pilotSteps = [
+  {
+    step: "01",
+    title: "Scope & Architecture",
+    detail:
+      "We map your workflow, define clear acceptance criteria, and lock the technical stack in days 1–3.",
+  },
+  {
+    step: "02",
+    title: "Two-Week Working Pilot",
+    detail:
+      "We ship a testable pilot running on your real data or devices so you can validate value before scaling.",
+  },
+  {
+    step: "03",
+    title: "Production Rollout",
+    detail:
+      "Once the pilot proves out, we harden security, automate CI/CD, and deploy across your organization.",
+  },
+];
+
+export const investorSnapshot = [
+  { label: "Entity", value: "EvoGrow LLP" },
+  { label: "Headquarters", value: "Bengaluru, India" },
+  { label: "Current Stage", value: "Pilot-Ready Flagship (Drishti) + Active Services" },
+  { label: "Phase 2 R&D", value: "Custom Motherboards & Edge Semiconductors" },
+];
+
+export const investorFaqs = [
+  {
+    question: "Why unite software, media production, and hardware R&D under one roof?",
+    answer:
+      "Commercial software and media production fund operations and build distribution today, while exposing real-world compute bottlenecks that guide our Phase 2 motherboard and silicon R&D.",
+  },
+  {
+    question: "What is the go-to-market model for Drishti?",
+    answer:
+      "Drishti targets primary health centers, eye-care clinics, and screening programs via two-week structured pilots—running offline on Android, Windows, and Linux hardware without continuous cloud costs.",
+  },
+  {
+    question: "What milestones trigger Phase 2 hardware and semiconductor R&D?",
+    answer:
+      "Scaling recurring software/media contracts and completing clinical pilot deployments for Drishti establish the revenue base and workload telemetry needed to advance custom edge system boards.",
   },
 ];

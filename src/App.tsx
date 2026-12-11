@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import SmoothScroll from "./components/SmoothScroll";
 
 // Code-split all page routes for fast initial paint
 const Index = lazy(() => import("./pages/Index"));
@@ -34,6 +35,7 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <ScrollToTop />
+        <SmoothScroll />
         <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-white text-[#111317]">
           <Navbar />
           <main className="flex-1 relative z-10">

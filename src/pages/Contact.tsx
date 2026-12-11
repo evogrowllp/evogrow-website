@@ -1,14 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { companySocialLinks } from "@/data/socials";
+import { getAttribution } from "@/lib/attribution";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Contact = () => {
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+  const intentParam = searchParams.get("intent");
+  const initialIntent: "pilot" | "investor" | "general" =
+    intentParam === "pilot"
+      ? "pilot"
+      : intentParam === "investor"
+      ? "investor"
+      : "general";
+  const [intent, setIntent] = useState<"pilot" | "investor" | "general">(initialIntent);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
+
+  useEffect(() => {
+    if (intentParam === "pilot") setIntent("pilot");
+    else if (intentParam === "investor") setIntent("investor");
+  }, [intentParam]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,14 +57,25 @@ const Contact = () => {
     setIsSent(false);
 
     try {
+      const attribution = getAttribution();
+      const payload: Record<string, unknown> = {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message:
+          intent === "pilot"
+            ? `[Pilot Request]\n${form.message.trim()}`
+            : intent === "investor"
+            ? `[Investor / Deck Request]\n${form.message.trim()}`
+            : form.message.trim(),
+      };
+      if (Object.keys(attribution).length > 0) {
+        payload.attribution = attribution;
+      }
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          message: form.message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -81,13 +109,25 @@ const Contact = () => {
       <div className="max-w-[1200px] mx-auto px-6 md:px-14">
         <div className="mb-12">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#16a34a] mb-3">
-            Contact
+            {intent === "pilot"
+              ? "Pilot Program"
+              : intent === "investor"
+              ? "Investor Relations"
+              : "Contact"}
           </p>
           <h1 className="font-bold text-[40px] sm:text-[54px] leading-[1.08] tracking-[-0.03em] text-[#0f172a] mb-4">
-            Let&apos;s build together.
+            {intent === "pilot"
+              ? "Contact for Pilot."
+              : intent === "investor"
+              ? "Request Investor Brief."
+              : "Let's build together."}
           </h1>
           <p className="text-[#5d6270] text-[16px] max-w-lg">
-            Apps, websites, ERP systems, media production, or investor inquiries.
+            {intent === "pilot"
+              ? "Scope a two-week working pilot for your clinic, enterprise workflow, or product."
+              : intent === "investor"
+              ? "Request the EvoGrow pitch deck, Drishti clinical roadmap, and Phase 2 hardware R&D brief."
+              : "Apps, websites, ERP systems, media production, or investor inquiries."}
           </p>
         </div>
 
@@ -117,6 +157,34 @@ const Contact = () => {
                 <p className="text-[#5d6270] text-sm">Bengaluru, India · Remote Worldwide</p>
               </div>
             </div>
+
+            <div className="pt-2 border-t border-[#e5e7eb]">
+              <p className="font-semibold text-[#111317] text-sm mb-2">What happens next</p>
+              <ul className="space-y-1.5 text-xs text-[#5d6270]">
+                <li>· Reply within 24 hours from our core team</li>
+                <li>· Optional 15-min scope &amp; architecture call</li>
+                <li>· 2-week working pilot for apps, web, ERP, or media</li>
+              </ul>
+            </div>
+
+            <div className="pt-2 border-t border-[#e5e7eb]">
+              <p className="font-semibold text-[#111317] text-sm mb-3">Follow EvoGrow</p>
+              <div className="flex flex-wrap gap-2.5">
+                {companySocialLinks.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit EvoGrow on ${label}`}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#e5e7eb] text-xs font-medium text-[#111317] hover:border-[#16a34a] hover:text-[#16a34a] transition-colors"
+                  >
+                    <Icon size={14} />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <form
@@ -124,6 +192,41 @@ const Contact = () => {
             noValidate
             className="border border-[#e5e7eb] rounded-2xl p-6 sm:p-8 md:p-10 space-y-5 bg-white"
           >
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setIntent("pilot")}
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  intent === "pilot"
+                    ? "bg-[#16a34a] text-white border-[#16a34a]"
+                    : "bg-[#f8faf9] text-[#5d6270] border-[#e5e7eb] hover:text-[#111317]"
+                }`}
+              >
+                Contact for Pilot
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntent("investor")}
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  intent === "investor"
+                    ? "bg-[#0f172a] text-white border-[#0f172a]"
+                    : "bg-[#f8faf9] text-[#5d6270] border-[#e5e7eb] hover:text-[#111317]"
+                }`}
+              >
+                Investor Inquiry
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntent("general")}
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  intent === "general"
+                    ? "bg-[#16a34a] text-white border-[#16a34a]"
+                    : "bg-[#f8faf9] text-[#5d6270] border-[#e5e7eb] hover:text-[#111317]"
+                }`}
+              >
+                General Inquiry
+              </button>
+            </div>
             <div>
               <label htmlFor="contact-name" className="block text-sm font-medium text-[#111317] mb-2">
                 Name <span className="text-[#16a34a]">*</span>

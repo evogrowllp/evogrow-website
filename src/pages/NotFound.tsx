@@ -1,6 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { ArrowLeft, Home } from "lucide-react";
+import { EvoGrowMark } from "@/components/EvoGrowMark";
 
 const NotFound = () => {
   const location = useLocation();
@@ -12,8 +13,8 @@ const NotFound = () => {
   return (
     <div className="bg-white px-6 py-24 flex items-center justify-center min-h-[70vh]">
       <div className="max-w-md w-full mx-auto text-center border border-[#e5e7eb] rounded-2xl p-10 space-y-5">
-        <div className="w-12 h-12 rounded-xl border border-[#e5e7eb] p-1.5 flex items-center justify-center mx-auto">
-          <img src="/evogrow-logo.png" alt="EvoGrow Logo" className="w-full h-full object-contain" />
+        <div className="w-12 h-12 rounded-xl border border-[#e5e7eb] p-2 flex items-center justify-center mx-auto">
+          <EvoGrowMark className="w-full h-full" />
         </div>
         <h1 className="font-bold text-6xl text-[#0f172a]">404</h1>
         <h2 className="font-bold text-2xl text-[#0f172a]">

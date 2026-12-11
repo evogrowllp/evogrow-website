@@ -34,9 +34,20 @@ const TeamMember = () => {
                 className="w-full h-full object-cover object-[75%_center]"
               />
             ) : (
-              <span className="font-bold text-6xl tracking-tight text-white/90 select-none">
-                {getInitials(member.name)}
-              </span>
+              <div
+                className="w-full h-full flex items-center justify-center"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(74, 222, 128, 0.16) 1px, transparent 1px)",
+                  backgroundSize: "22px 22px",
+                }}
+              >
+                <div className="w-32 h-32 rounded-3xl border border-[#4ade80]/35 bg-white/5 backdrop-blur-sm flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+                  <span className="font-bold text-5xl tracking-tight text-[#86efac] select-none">
+                    {getInitials(member.name)}
+                  </span>
+                </div>
+              </div>
             )}
           </div>
 

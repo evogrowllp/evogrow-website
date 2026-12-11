@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { EvoGrowMark } from "./EvoGrowMark";
 
 const navLinks = [
   { label: "About", path: "/about" },
@@ -37,11 +38,7 @@ const Navbar = () => {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] rounded group"
           >
-            <img
-              src="/evogrow-logo.png"
-              alt="EvoGrow Logo"
-              className="w-8 h-8 rounded-md object-contain transition-transform duration-200 group-hover:scale-105"
-            />
+            <EvoGrowMark className="w-8 h-8 transition-transform duration-200 group-hover:scale-105" />
             <span className="font-bold text-[21px] tracking-[-0.02em] leading-none">
               <span className="text-[#16a34a]">evo</span>
               <span className="text-[#0f172a]">grow</span>
@@ -49,28 +46,38 @@ const Navbar = () => {
           </Link>
 
           <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`text-sm font-medium transition-colors ${
-                  isLinkActive(link.path)
-                    ? "text-[#16a34a] font-semibold"
-                    : "text-[#526071] hover:text-[#0f172a]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active = isLinkActive(link.path);
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`relative py-1 text-sm font-medium transition-colors ${
+                    active
+                      ? "text-[#16a34a] font-semibold"
+                      : "text-[#526071] hover:text-[#0f172a]"
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-indicator"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#16a34a]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
         <div className="hidden md:flex items-center">
           <Link
-            to="/contact"
+            to="/contact?intent=pilot"
             className="inline-flex items-center justify-center h-9 px-5 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold transition-colors"
           >
-            Get in Touch
+            Contact for Pilot
           </Link>
         </div>
 
@@ -109,11 +116,11 @@ const Navbar = () => {
                 </Link>
               ))}
               <Link
-                to="/contact"
+                to="/contact?intent=pilot"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex items-center justify-center h-11 px-5 rounded-full bg-[#16a34a] text-white text-sm font-semibold"
               >
-                Get in Touch
+                Contact for Pilot
               </Link>
             </div>
           </motion.div>

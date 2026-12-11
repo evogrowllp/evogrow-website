@@ -13,10 +13,18 @@ interface VercelResponse extends ServerResponse {
   json: (data: unknown) => void;
 }
 
+export interface ContactAttribution {
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  referrer?: string;
+}
+
 export interface ContactPayload {
   name: string;
   email: string;
   message: string;
+  attribution?: ContactAttribution;
 }
 
 export function escapeHtml(value: string): string {
@@ -48,11 +56,27 @@ export function validateContactPayload(
     return { ok: false, error: "A valid email address is required." };
   }
 
-  if (message.length < 10 || message.length > 1000) {
+  if (message.length < 10 || message.length > 1100) {
     return { ok: false, error: "Message must be between 10 and 1000 characters." };
   }
 
-  return { ok: true, data: { name, email, message } };
+  let attribution: ContactAttribution | undefined;
+  if (record.attribution && typeof record.attribution === "object") {
+    const attr = record.attribution as Record<string, unknown>;
+    const clean = (v: unknown) =>
+      typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : undefined;
+    const parsed: ContactAttribution = {
+      utmSource: clean(attr.utmSource),
+      utmMedium: clean(attr.utmMedium),
+      utmCampaign: clean(attr.utmCampaign),
+      referrer: clean(attr.referrer),
+    };
+    if (parsed.utmSource || parsed.utmMedium || parsed.utmCampaign || parsed.referrer) {
+      attribution = parsed;
+    }
+  }
+
+  return { ok: true, data: attribution ? { name, email, message, attribution } : { name, email, message } };
 }
 
 function sendJson(res: VercelResponse, statusCode: number, payload: unknown): void {
@@ -129,34 +153,57 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       : smtpPort === 465;
   const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || DEFAULT_RECEIVER;
 
-  const { name, email, message } = validation.data;
+  const { name, email, message, attribution } = validation.data;
+  const sourceLabel = attribution?.utmSource || attribution?.referrer;
+  const attributionLines = attribution
+    ? [
+        attribution.utmSource ? `Source: ${attribution.utmSource}` : null,
+        attribution.utmMedium ? `Medium: ${attribution.utmMedium}` : null,
+        attribution.utmCampaign ? `Campaign: ${attribution.utmCampaign}` : null,
+        attribution.referrer ? `Referrer: ${attribution.referrer}` : null,
+      ].filter(Boolean)
+    : [];
+
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpSecure,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  let mailSent = false;
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
 
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       from: `"EvoGrow Contact Form" <${smtpUser}>`,
       to: receiverEmail,
       replyTo: email,
-      subject: `New Project / Investor Inquiry from ${name}`,
-      text: `New Inquiry from EvoGrow Website:\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      subject: `New Project / Investor Inquiry from ${name}${sourceLabel ? ` [${sourceLabel}]` : ""}`,
+      text: `New Inquiry from EvoGrow Website:\n\nName: ${name}\nEmail: ${email}${
+        attributionLines.length ? `\n${attributionLines.join("\n")}` : ""
+      }\n\nMessage:\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; color: #111317; line-height: 1.6;">
           <h2 style="margin-bottom: 12px;">New Inquiry from EvoGrow Website</h2>
           <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+          ${
+            attributionLines.length
+              ? `<p style="font-size: 13px; color: #526071;"><strong>Channel Attribution:</strong> ${escapeHtml(
+                  attributionLines.join(" · ")
+                )}</p>`
+              : ""
+          }
           <p><strong>Message:</strong></p>
           <div style="padding: 12px; background: #f8faf9; border: 1px solid #e5e7eb; border-radius: 8px;">
             ${safeMessage}
@@ -165,11 +212,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       `,
     });
 
+    mailSent = Boolean(info?.accepted?.length || info?.messageId);
     sendJson(res, 200, { ok: true, message: "Your message has been sent." });
   } catch (error) {
     console.error("SMTP sendMail error:", error);
+    if (mailSent) {
+      sendJson(res, 200, { ok: true, message: "Your message has been sent." });
+      return;
+    }
     sendJson(res, 500, {
       error: "Failed to send message via SMTP. Please email evogrowllp@gmail.com directly.",
     });
+  } finally {
+    try {
+      transporter.close();
+    } catch {
+      // Ignore socket close errors after response is sent
+    }
   }
 }
