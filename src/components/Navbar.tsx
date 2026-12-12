@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { EvoGrowMark } from "./EvoGrowMark";
 
 const navLinks = [
   { label: "About", path: "/about" },
@@ -38,7 +37,11 @@ const Navbar = () => {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] rounded group"
           >
-            <EvoGrowMark className="w-8 h-8 transition-transform duration-200 group-hover:scale-105" />
+            <img
+              src="/evogrow.jpeg"
+              alt="EvoGrow Logo"
+              className="w-8 h-8 rounded-md object-contain"
+            />
             <span className="font-bold text-[21px] tracking-[-0.02em] leading-none">
               <span className="text-[#16a34a]">evo</span>
               <span className="text-[#0f172a]">grow</span>

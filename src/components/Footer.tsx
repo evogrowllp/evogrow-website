@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { footerLinks } from "@/data/socials";
-import { EvoGrowMark } from "./EvoGrowMark";
 
 const Footer = () => (
   <footer className="bg-[#0b0f17] text-white border-t border-white/10">
@@ -32,9 +31,11 @@ const Footer = () => (
 
     <div className="max-w-[1380px] mx-auto px-6 md:px-14 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-white/95 p-1 flex items-center justify-center shrink-0">
-          <EvoGrowMark className="w-full h-full" />
-        </div>
+        <img
+          src="/evogrow.jpeg"
+          alt="EvoGrow Logo"
+          className="w-9 h-9 rounded-lg object-contain shrink-0"
+        />
         <div>
           <span className="font-bold text-[20px] tracking-tight">
             <span className="text-[#4ade80]">evo</span>
