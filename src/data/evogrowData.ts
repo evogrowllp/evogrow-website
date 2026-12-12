@@ -14,36 +14,36 @@ export interface CompletedProject {
 export const completedProjects: CompletedProject[] = [
   {
     id: "drishti-clinical",
-    title: "Drishti — Clinical DR Screening App",
+    title: "Drishti — Offline Retinal Screening",
     category: "Apps",
     stage: "Pilot-Ready Flagship",
     summary:
-      "Offline-first Diabetic Retinopathy screening platform with calibrated INT8 edge inference, FastAPI clinic backend, and cross-platform Android, Windows, and Linux builds.",
-    stack: "App · INT8 Edge AI & FastAPI",
+      "Eye screening that works where the internet doesn't — explainable diabetic retinopathy triage running fully offline on commodity clinic hardware.",
+    stack: "App · Edge AI · FastAPI",
     img: "/projects/drishti-clinical.png",
     highlights: [
-      "100% offline INT8 edge inference for primary health clinics",
-      "Cross-platform Android APK, Windows, and Linux clinic bundles",
-      "FastAPI clinical backend with 10-subsystem verification harness",
+      "Fully offline edge inference for primary health clinics",
+      "Native Android, Windows and Linux clinic builds",
+      "Explainable reports backed by an automated clinical verification harness",
     ],
   },
 ];
 
 export const achievements = [
   {
-    metric: "100% Offline",
-    label: "INT8 Edge AI",
-    detail: "Calibrated Diabetic Retinopathy inference running on-device with zero cloud dependency.",
+    metric: "Fully Offline",
+    label: "Edge AI",
+    detail: "Calibrated diabetic retinopathy inference running on-device with zero cloud dependency.",
   },
   {
-    metric: "3 Platforms",
-    label: "Cross-Platform Builds",
-    detail: "Drishti ships natively across Android APK, Windows, and Linux clinic workstations.",
+    metric: "Cross-Platform",
+    label: "Native Builds",
+    detail: "Drishti ships natively across Android, Windows and Linux clinic workstations.",
   },
   {
-    metric: "10 Subsystems",
-    label: "Verified Clinical Stack",
-    detail: "FastAPI clinical backend hardened with an automated 10-subsystem verification harness.",
+    metric: "Verified Stack",
+    label: "Clinical Backend",
+    detail: "FastAPI clinical backend hardened by an automated verification harness.",
   },
   {
     metric: "4 Active",

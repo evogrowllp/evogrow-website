@@ -12,12 +12,12 @@ const Portfolio = () => {
             Projects
           </p>
           <h1 className="font-bold text-[40px] sm:text-[56px] leading-[1.08] tracking-[-0.03em] text-[#0f172a] mb-4">
-            Drishti — Clinical AI Screening App.
+            Drishti — Offline Retinal Screening.
           </h1>
           <p className="text-[#526071] text-[16px] max-w-xl">
-            Our flagship offline-first Diabetic Retinopathy screening platform,
-            engineered for rural and clinical deployments across Android, Windows,
-            and Linux.
+            Eye screening that works where the internet doesn't — explainable
+            diabetic retinopathy triage, engineered for rural clinics on Android,
+            Windows and Linux.
           </p>
         </div>
       </section>
@@ -30,15 +30,15 @@ const Portfolio = () => {
                 key={project.id}
                 className="group overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white grid grid-cols-1 lg:grid-cols-12 items-center hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all"
               >
-                <div className="lg:col-span-6 relative h-72 lg:h-96 overflow-hidden bg-[#f1f5f9]">
+                <div className="lg:col-span-6 relative h-72 lg:h-96 overflow-hidden bg-[#07141F]">
                   <img
                     src={project.img}
                     alt={project.title}
                     loading="eager"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
-                  <span className="absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#0f172a] shadow-sm">
+                  <span className="absolute top-4 right-4 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#0f172a] shadow-sm">
                     {project.category}
                   </span>
                 </div>
