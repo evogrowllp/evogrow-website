@@ -54,17 +54,6 @@ export const teamMembers: TeamMember[] = [
       portfolio: "https://bezaleel-paul-portfolio.vercel.app/",
     },
   },
-  {
-    slug: "lakshmi-narayan",
-    name: "Lakshmi Narayan",
-    role: "Co-Founder, Software",
-    trackRecord: "Full-stack web platforms, REST APIs & custom ERP systems",
-    bio: "Co-Founder (Software) at EvoGrow, engineering full-stack applications, APIs, and custom ERP solutions.",
-    link: "/team/lakshmi-narayan",
-    socials: {
-      linkedin: "https://www.linkedin.com/in/lakshminarayanan-p-s/",
-    },
-  },
 ];
 
 export function getInitials(name: string): string {
